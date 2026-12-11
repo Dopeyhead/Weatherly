@@ -1,0 +1,73 @@
+---
+layout: base.njk
+pagination:
+  data: cities
+  size: 1
+  alias: city
+permalink: "city-focus-{{ city.slug }}.html"
+eleventyComputed:
+  title: "Weatherly - {{ city.name }} Weather"
+---
+
+<section class="section">
+
+  <a class="button is-light mb-5" href="/dashboard.html">
+    Back to Dashboard
+  </a>
+
+  <header class="has-text-centered mb-6">
+    <h1 class="title is-1 focus-heading">
+      {{ city.name }}, {{ city.country }}
+    </h1>
+  </header>
+
+  <h2 class="title is-3 section-heading">
+    {{ city.name }} Weather Overview
+  </h2>
+
+  <div class="columns is-multiline is-centered">
+
+    {% for metric in city.metrics %}
+    <div class="column is-3">
+      <div class="box weather-box has-text-centered">
+        <p class="heading">{{ metric.label }}</p>
+        <p class="metric-value">{{ metric.value }}</p>
+      </div>
+    </div>
+    {% endfor %}
+
+  </div>
+
+  <h2 class="title is-3 section-heading mt-5">
+    7-Day Estimated Forecast
+  </h2>
+
+  <p class="mb-3">{{ city.forecastPeriod }}</p>
+
+  <div class="table-container forecast-table">
+    <table class="table is-fullwidth is-striped is-hoverable">
+
+      <thead>
+        <tr>
+          <th>Day</th>
+          <th>Maximum temperature</th>
+          <th>Maximum wind speed</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for day in city.forecast %}
+        <tr>
+          <td>{{ day.day }}</td>
+          <td>{{ day.temperature }}</td>
+          <td>{{ day.wind }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+
+    </table>
+  </div>
+
+</section>
+
+{% endblock %}

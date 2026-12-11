@@ -16,7 +16,7 @@
   {% include "components/navbar.njk" %}
 
   <main class="container is-fluid">
-    {% block content %}{% endblock %}
+    {{ content | safe }}
   </main>
 
   {% include "components/footer.njk" %}
