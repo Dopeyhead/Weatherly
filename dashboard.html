@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weatherly - Personalise Weather</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="navbar" role="navigation" aria-label="main navigation">
+  <div class="navbar-brand">
+    <a class="navbar-item brand" href="dashboard.html">Weatherly</a>
+    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navbarMenu">
+      <span></span><span></span><span></span>
+    </a>
+  </div>
+  <div id="navbarMenu" class="navbar-menu">
+    <div class="navbar-end">
+      <a class="navbar-item" href="dashboard.html">Dashboard</a>
+      <a class="navbar-item" href="index.html">Home</a>
+    </div>
+  </div>
+</nav>
+<main class="container is-fluid">
+  <section class="section">
+    <header class="page-header has-text-centered mb-6">
+      <h1 class="title is-1">Your Weather Dashboard</h1>
+    </header>
+    <div class="columns is-multiline is-centered dashboard-grid">
+      <div class="column is-4-desktop is-6-tablet">
+  <a class="city-link" href="city-focus-dublin.html" aria-label="View Dublin detailed weather">
+    <section class="card weather-card has-text-centered">
+      <header class="card-header"><p class="card-header-title is-centered city-name">Dublin, Ireland</p></header>
+      <div class="card-image">
+        <figure class="image">
+          <img src="images/dublin.avif" alt="Image">
+        </figure>
+      </div>
+      <div class="card-content">
+        <p class="temperature">11°C</p>
+        <div class="weather-details">
+          <p>Humidity: 84%</p>
+          <p>Wind: 22 km/h</p>
+        </div>
+        <p class="mt-4"><span class="button is-light">View 7-day forecast</span></p>
+      </div>
+    </section>
+  </a>
+</div><div class="column is-4-desktop is-6-tablet">
+  <a class="city-link" href="city-focus-london.html" aria-label="View London detailed weather">
+    <section class="card weather-card has-text-centered">
+      <header class="card-header">
+        <p class="card-header-title is-centered city-name">London, United Kingdom</p>
+      </header>
+      <div class="card-image">
+        <figure class="image">
+          <img src="images/london.avif" alt="Image">
+        </figure>
+      </div>
+      <div class="card-content">
+        <p class="temperature">12°C</p>
+        <div class="weather-details">
+          <p>Humidity: 82%</p>
+          <p>Wind: 18 km/h</p>
+        </div>
+        <p class="mt-4"><span class="button is-light">View 7-day forecast</span></p>
+      </div>
+    </section>
+  </a>
+</div><div class="column is-4-desktop is-6-tablet">
+  <a class="city-link" href="city-focus-paris.html" aria-label="View Paris detailed weather">
+    <section class="card weather-card has-text-centered">
+      <header class="card-header"><p class="card-header-title is-centered city-name">Paris, France</p></header>
+      <div class="card-image">
+        <figure class="image">
+          <img src="images/paris.avif" alt="Image">
+        </figure>
+      </div>
+      <div class="card-content">
+        <p class="temperature">12°C</p>
+        <div class="weather-details">
+          <p>Humidity: 78%</p>
+          <p>Wind: 14 km/h</p>
+        </div>
+        <p class="mt-4"><span class="button is-light">View 7-day forecast</span></p>
+      </div>
+    </section>
+  </a>
+</div><div class="column is-4-desktop is-6-tablet">
+  <a class="city-link" href="city-focus-rome.html" aria-label="View Rome detailed weather">
+    <section class="card weather-card has-text-centered">
+      <header class="card-header">
+        <p class="card-header-title is-centered city-name">Rome, Italy</p>
+      </header>
+      <div class="card-image">
+        <figure class="image">
+          <img src="images/rome.avif" alt="Image">
+        </figure>
+      </div>
+      <div class="card-content">
+        <p class="temperature">17°C</p>
+        <div class="weather-details">
+          <p>Humidity: 72%</p>
+          <p>Wind: 12 km/h</p>
+        </div>
+        <p class="mt-4"><span class="button is-light">View 7-day forecast</span></p>
+      </div>
+    </section>
+  </a>
+</div><div class="column is-4-desktop is-6-tablet">
+  <a class="city-link" href="city-focus-berlin.html" aria-label="View Berlin detailed weather">
+    <section class="card weather-card has-text-centered">
+      <header class="card-header">
+        <p class="card-header-title is-centered city-name">Berlin, Germany</p>
+      </header>
+      <div class="card-image">
+        <figure class="image">
+          <img src="images/berlin.avif" alt="Image">
+        </figure>
+      </div>
+      <div class="card-content">
+        <p class="temperature">9°C</p>
+        <div class="weather-details">
+          <p>Humidity: 80%</p>
+          <p>Wind: 16 km/h</p>
+        </div>
+        <p class="mt-4"><span class="button is-light">View 7-day forecast</span></p>
+      </div>
+    </section>
+  </a>
+</div><div class="column is-4-desktop is-6-tablet">
+  <a class="city-link" href="city-focus-madrid.html" aria-label="View Madrid detailed weather">
+    <section class="card weather-card has-text-centered">
+      <header class="card-header">
+        <p class="card-header-title is-centered city-name">Madrid, Spain</p>
+      </header>
+      <div class="card-image">
+        <figure class="image">
+          <img src="images/madrid.avif" alt="Image">
+        </figure>
+      </div>
+      <div class="card-content">
+        <p class="temperature">14°C</p>
+        <div class="weather-details">
+          <p>Humidity: 60%</p>
+          <p>Wind: 11 km/h</p>
+        </div>
+        <p class="mt-4"><span class="button is-light">View 7-day forecast</span></p>
+      </div>
+    </section>
+  </a>
+</div><div class="column is-4-desktop is-6-tablet">
+  <a class="city-link" href="city-focus-amsterdam.html" aria-label="View Amsterdam detailed weather">
+    <section class="card weather-card has-text-centered">
+      <header class="card-header">
+        <p class="card-header-title is-centered city-name">Amsterdam, Netherlands</p>
+      </header>
+      <div class="card-image">
+        <figure class="image">
+          <img src="images/amsterdam.avif" alt="Image">
+        </figure>
+      </div>
+      <div class="card-content">
+        <p class="temperature">10°C</p>
+        <div class="weather-details">
+          <p>Humidity: 85%</p>
+          <p>Wind: 21 km/h</p>
+        </div>
+        <p class="mt-4"><span class="button is-light">View 7-day forecast</span></p>
+      </div>
+    </section>
+  </a>
+</div><div class="column is-4-desktop is-6-tablet">
+  <a class="city-link" href="city-focus-athens.html" aria-label="View Athens detailed weather">
+    <section class="card weather-card has-text-centered">
+      <header class="card-header">
+        <p class="card-header-title is-centered city-name">Athens, Greece</p>
+      </header>
+      <div class="card-image">
+        <figure class="image">
+          <img src="images/athens.avif" alt="Image">
+        </figure>
+      </div>
+      <div class="card-content">
+        <p class="temperature">18°C</p>
+        <div class="weather-details">
+          <p>Humidity: 67%</p>
+          <p>Wind: 13 km/h</p>
+        </div>
+        <p class="mt-4"><span class="button is-light">View 7-day forecast</span></p>
+      </div>
+    </section>
+  </a>
+</div><div class="column is-4-desktop is-6-tablet">
+  <a class="city-link" href="city-focus-stockholm.html" aria-label="View Stockholm detailed weather">
+    <section class="card weather-card has-text-centered">
+      <header class="card-header">
+        <p class="card-header-title is-centered city-name">Stockholm, Sweden</p>
+      </header>
+      <div class="card-image">
+        <figure class="image">
+          <img src="images/stockholm.avif" alt="Image">
+        </figure>
+      </div>
+      <div class="card-content">
+        <p class="temperature">5°C</p>
+        <div class="weather-details">
+          <p>Humidity: 82%</p>
+          <p>Wind: 17 km/h</p>
+        </div>
+        <p class="mt-4"><span class="button is-light">View 7-day forecast</span></p>
+      </div>
+    </section>
+  </a>
+</div>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="content has-text-centered">
+    <p><strong>Weatherly</strong> - European Weather Dashboard</p>
+    <p>Details of app, data usage and creators.</p>
+  </div>
+</footer>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const burger = document.querySelector(".navbar-burger");
+    const menu = document.getElementById("navbarMenu");
+    if (burger && menu) {
+      burger.addEventListener("click", () => {
+        burger.classList.toggle("is-active");
+        menu.classList.toggle("is-active");
+        burger.setAttribute("aria-expanded", burger.classList.contains("is-active"));
+      });
+    }
+  });
+</script>
+</body>
+</html>

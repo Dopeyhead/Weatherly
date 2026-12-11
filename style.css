@@ -1,0 +1,223 @@
+/* Weatherly - shared light blue and soft golden-yellow theme */
+:root {
+  --blue: #dceff7;
+  --blue-deep: #b8dce9;
+  --blue-dark: #31596b;
+  --orange: #f7dfa0;
+  --orange-deep: #e8c66f;
+  --ink: #294653;
+  --paper: #fffdf7;
+  --white: #ffffff;
+}
+
+html {
+  min-height: 100%;
+  background: linear-gradient(180deg, var(--blue) 0%, #edf7f8 55%, var(--orange) 100%);
+  overflow-x: clip;
+}
+
+body {
+  min-height: 100vh;
+  background: transparent;
+  color: var(--ink);
+  font-family: Futura, "Futura PT", "Century Gothic", Arial, sans-serif;
+}
+
+main {
+  width: 85%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.navbar {
+  background: var(--blue-deep);
+  border-bottom: 3px solid var(--orange-deep);
+  padding: 0 5%;
+}
+
+.navbar .brand,
+.navbar-item {
+  color: var(--blue-dark);
+  font-weight: 700;
+}
+
+.navbar .brand { font-size: 1.45rem; }
+
+.navbar-item:hover,
+.navbar-item:focus {
+  color: var(--ink) !important;
+  background: rgba(255, 255, 255, 0.45) !important;
+}
+
+.navbar-burger span { background-color: var(--blue-dark); }
+
+.page-header h1,
+.focus-heading {
+  color: var(--blue-dark) !important;
+  font-family: Futura, "Futura PT", "Century Gothic", Arial, sans-serif;
+  font-weight: 700;
+}
+
+h2,
+.section-heading { color: var(--blue-dark) !important; }
+
+h3 { color: #526b70; }
+
+a {
+  color: #a56b20;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+a:hover { color: var(--blue-dark); }
+
+.city-link {
+  display: block;
+  height: 100%;
+  color: inherit;
+}
+
+.city-link:hover { color: inherit; }
+
+.dashboard-grid {
+  max-width: 1120px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.weather-card,
+.weather-box {
+  height: 100%;
+  border: 2px solid rgba(184, 220, 233, 0.9);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--paper);
+  box-shadow: 0 5px 16px rgba(49, 89, 107, 0.10);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.city-link:hover .weather-card {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 22px rgba(49, 89, 107, 0.18);
+}
+
+.city-link:focus-visible,
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--orange-deep);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+.weather-card .card-header {
+  background: var(--orange);
+  box-shadow: none;
+}
+
+.city-name,
+.card-header-title {
+  color: var(--blue-dark);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+/* Keep all dashboard card images the same height */
+.weather-card .card-image .image {
+    height: 350px;
+    overflow: hidden;
+}
+
+/* Crop images to fill the available space */
+.weather-card .card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: bottom 20%;
+}
+
+.weather-card .card-content { padding: 1.5rem; }
+
+.temperature,
+.metric-value {
+  color: var(--blue-dark);
+  font-size: 2.25rem;
+  font-weight: 700;
+}
+
+
+.weather-details,
+.weather-box p,
+.heading { color: var(--ink); }
+
+.weather-details {
+  margin-top: 1rem;
+  line-height: 1.8;
+}
+
+.weather-box { padding: 1.25rem; }
+
+.weather-box .heading {
+  color: #8a6929;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.button.is-light {
+  background: var(--orange);
+  color: var(--blue-dark);
+  border: 1px solid var(--orange-deep);
+  font-weight: 700;
+}
+
+.button.is-light:hover {
+  background: var(--orange-deep);
+  color: var(--blue-dark);
+}
+
+
+.forecast-table {
+  overflow: hidden;
+  border: 2px solid var(--blue-deep);
+  border-radius: 12px;
+  background: var(--paper);
+}
+
+.forecast-table table {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.forecast-table thead {
+  background: var(--orange);
+  color: var(--blue-dark);
+}
+
+.forecast-table th { color: var(--blue-dark); }
+
+.forecast-table tr:hover { background: #edf7f8 !important; }
+
+.estimate-note {
+  max-width: 850px;
+  margin-left: auto;
+  margin-right: auto;
+  color: #627b83;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.footer {
+  margin-top: 2.5rem;
+  padding: 2rem;
+  background: var(--blue-deep);
+  color: var(--blue-dark);
+  border-top: 3px solid var(--orange-deep);
+}
+
+.footer strong { color: var(--blue-dark); }
+
+@media (max-width: 768px) {
+  main { width: 94%; }
+  .page-header h1 { font-size: 2.1rem !important; }
+  .navbar { padding: 0 2%; }
+  .forecast-table { overflow-x: auto; }
+}
