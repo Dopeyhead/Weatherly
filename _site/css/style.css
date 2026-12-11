@@ -109,17 +109,6 @@ button:focus-visible {
   border-radius: 12px;
 }
 
-.weather-card .card-header {
-  background: var(--orange);
-  box-shadow: none;
-}
-
-.city-name,
-.card-header-title {
-  color: var(--blue-dark);
-  font-size: 1.2rem;
-  font-weight: 700;
-}
 
 /* Keep all dashboard card images the same height */
 .weather-card .card-image .image {
@@ -145,13 +134,9 @@ button:focus-visible {
 }
 
 
-.weather-details,
 .weather-box p,
-.heading { color: var(--ink); }
-
-.weather-details {
-  margin-top: 1rem;
-  line-height: 1.8;
+.heading {
+  color: var(--ink);
 }
 
 .weather-box { padding: 1.25rem; }
@@ -196,14 +181,6 @@ button:focus-visible {
 
 .forecast-table tr:hover { background: #edf7f8 !important; }
 
-.estimate-note {
-  max-width: 850px;
-  margin-left: auto;
-  margin-right: auto;
-  color: #627b83;
-  font-size: 0.95rem;
-  line-height: 1.7;
-}
 
 .footer {
   margin-top: 2.5rem;
