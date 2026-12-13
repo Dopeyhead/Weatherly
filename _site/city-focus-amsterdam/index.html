@@ -16,7 +16,7 @@
   
 <nav class="navbar" role="navigation" aria-label="main navigation">
   <div class="navbar-brand">
-    <a class="navbar-item brand" href="/">Meterora</a>
+    <a class="navbar-item brand" href="/">Meteora</a>
     </a>
 
     <a
@@ -35,7 +35,7 @@
   <div id="navbarMenu" class="navbar-menu">
     <div class="navbar-end">
       <a class="navbar-item" href="/index.html">Dashboard</a>
-      <a class="navbar-item" href="/">Settings</a>
+      <a class="navbar-item" href="/settings/index.html">Settings</a>
       <a class="navbar-item" href="/">About</a>
     </div>
   </div>
@@ -44,11 +44,10 @@
   <main class="container is-fluid">
     
 <section class="section">
-  <a class="button is-light mb-5" href="/">Back to Dashboard</a>
 
   <header class="has-text-centered mb-6">
     <h1 class="title is-1 focus-heading">
-      Amsterdam, Netherlands
+      Amsterdam Weather Focus
     </h1>
   </header>
 
@@ -57,108 +56,283 @@
   </h2>
 
   <div class="columns is-multiline is-centered">
-    
-      <div class="column is-3">
-        <div class="box weather-box has-text-centered">
-          <p class="heading">Typical daytime high</p>
-          <p class="metric-value">10°C</p>
-        </div>
+
+    <div class="column is-3" 
+    data-city-variable="cityfocus-maxtemperature">
+      <div class="box weather-box has-text-centered">
+        <p class="heading">Maximum Temperature</p>
+        <p class="metric-value">10°C</p>
       </div>
-    
-      <div class="column is-3">
-        <div class="box weather-box has-text-centered">
-          <p class="heading">Typical night low</p>
-          <p class="metric-value">6°C</p>
-        </div>
+    </div>
+
+    <div class="column is-3" 
+    data-city-variable="cityfocus-minimumtemperature">
+      <div class="box weather-box has-text-centered">
+        <p class="heading">Minimum Temperature</p>
+        <p class="metric-value">5°C</p>
       </div>
-    
-      <div class="column is-3">
-        <div class="box weather-box has-text-centered">
-          <p class="heading">Relative humidity</p>
-          <p class="metric-value">85%</p>
-        </div>
+    </div>
+
+    <div class="column is-3" 
+    data-city-variable="cityfocus-maxwind">
+      <div class="box weather-box has-text-centered">
+        <p class="heading">Maximum Wind</p>
+        <p class="metric-value">20 km/h</p>
       </div>
-    
-      <div class="column is-3">
-        <div class="box weather-box has-text-centered">
-          <p class="heading">Average wind</p>
-          <p class="metric-value">21 km/h</p>
-        </div>
+    </div>
+
+    <div class="column is-3" 
+    data-city-variable="cityfocus-humidity">
+      <div class="box weather-box has-text-centered">
+        <p class="heading">Humidity</p>
+        <p class="metric-value">83%</p>
       </div>
-    
-      <div class="column is-3">
-        <div class="box weather-box has-text-centered">
-          <p class="heading">Rainfall outlook</p>
-          <p class="metric-value">3–7 mm</p>
-        </div>
+    </div>
+
+    <div class="column is-3" 
+    data-city-variable="cityfocus-chanceofrain">
+      <div class="box weather-box has-text-centered">
+        <p class="heading">Chance of Rain</p>
+        <p class="metric-value">60%</p>
       </div>
-    
-      <div class="column is-3">
-        <div class="box weather-box has-text-centered">
-          <p class="heading">Chance of rain</p>
-          <p class="metric-value">60–75%</p>
-        </div>
+    </div>
+
+    <div class="column is-3" 
+    data-city-variable="cityfocus-precipitation">
+      <div class="box weather-box has-text-centered">
+        <p class="heading">Precipitation</p>
+        <p class="metric-value">3-5 mm</p>
       </div>
-    
+    </div>
+
   </div>
 
   <h2 class="title is-3 section-heading mt-5">
-    7-Day Estimated Forecast
+    7-Day Forecast
   </h2>
-
-  <p class="mb-3">Friday 4 November – Thursday 10 November</p>
 
   <div class="table-container forecast-table">
     <table class="table is-fullwidth is-striped is-hoverable">
       <thead>
         <tr>
           <th>Day</th>
-          <th>Maximum temperature</th>
-          <th>Maximum wind speed</th>
+          <th data-setting="dashboard-temperature">
+            Maximum temperature
+          </th>
+          <th data-setting="dashboard-minimum">
+            Minimum temperature
+          </th>
+          <th data-setting="dashboard-wind">
+            Maximum wind speed
+          </th>
+          <th data-setting="dashboard-humidity">
+            Humidity
+          </th>
+          <th data-setting="dashboard-rain">
+            Chance of rain
+          </th>
+          <th data-setting="dashboard-precipitation">
+            Precipitation
+          </th>
         </tr>
       </thead>
+
       <tbody>
         
           <tr>
-            <td>Friday 4 Nov</td>
-            <td>10°C</td>
-            <td>20 km/h</td>
+            <td>Friday</td>
+
+            <td data-setting="dashboard-temperature">
+              10°C
+            </td>
+
+            <td data-setting="dashboard-minimum">
+              5°C
+            </td>
+
+            <td data-setting="dashboard-wind">
+              20 km/h
+            </td>
+
+            <td data-setting="dashboard-humidity">
+              83%
+            </td>
+
+            <td data-setting="dashboard-rain">
+              60%
+            </td>
+
+            <td data-setting="dashboard-precipitation">
+              3-5 mm
+            </td>
           </tr>
         
           <tr>
-            <td>Saturday 5 Nov</td>
-            <td>11°C</td>
-            <td>24 km/h</td>
+            <td>Saturday</td>
+
+            <td data-setting="dashboard-temperature">
+              11°C
+            </td>
+
+            <td data-setting="dashboard-minimum">
+              6°C
+            </td>
+
+            <td data-setting="dashboard-wind">
+              24 km/h
+            </td>
+
+            <td data-setting="dashboard-humidity">
+              80%
+            </td>
+
+            <td data-setting="dashboard-rain">
+              55%
+            </td>
+
+            <td data-setting="dashboard-precipitation">
+              2-4 mm
+            </td>
           </tr>
         
           <tr>
-            <td>Sunday 6 Nov</td>
-            <td>9°C</td>
-            <td>17 km/h</td>
+            <td>Sunday</td>
+
+            <td data-setting="dashboard-temperature">
+              9°C
+            </td>
+
+            <td data-setting="dashboard-minimum">
+              4°C
+            </td>
+
+            <td data-setting="dashboard-wind">
+              17 km/h
+            </td>
+
+            <td data-setting="dashboard-humidity">
+              86%
+            </td>
+
+            <td data-setting="dashboard-rain">
+              70%
+            </td>
+
+            <td data-setting="dashboard-precipitation">
+              4-6 mm
+            </td>
           </tr>
         
           <tr>
-            <td>Monday 7 Nov</td>
-            <td>10°C</td>
-            <td>21 km/h</td>
+            <td>Monday</td>
+
+            <td data-setting="dashboard-temperature">
+              10°C
+            </td>
+
+            <td data-setting="dashboard-minimum">
+              5°C
+            </td>
+
+            <td data-setting="dashboard-wind">
+              21 km/h
+            </td>
+
+            <td data-setting="dashboard-humidity">
+              88%
+            </td>
+
+            <td data-setting="dashboard-rain">
+              65%
+            </td>
+
+            <td data-setting="dashboard-precipitation">
+              3-5 mm
+            </td>
           </tr>
         
           <tr>
-            <td>Tuesday 8 Nov</td>
-            <td>11°C</td>
-            <td>23 km/h</td>
+            <td>Tuesday</td>
+
+            <td data-setting="dashboard-temperature">
+              11°C
+            </td>
+
+            <td data-setting="dashboard-minimum">
+              7°C
+            </td>
+
+            <td data-setting="dashboard-wind">
+              23 km/h
+            </td>
+
+            <td data-setting="dashboard-humidity">
+              77%
+            </td>
+
+            <td data-setting="dashboard-rain">
+              40%
+            </td>
+
+            <td data-setting="dashboard-precipitation">
+              1-2 mm
+            </td>
           </tr>
         
           <tr>
-            <td>Wednesday 9 Nov</td>
-            <td>9°C</td>
-            <td>16 km/h</td>
+            <td>Wednesday</td>
+
+            <td data-setting="dashboard-temperature">
+              9°C
+            </td>
+
+            <td data-setting="dashboard-minimum">
+              4°C
+            </td>
+
+            <td data-setting="dashboard-wind">
+              16 km/h
+            </td>
+
+            <td data-setting="dashboard-humidity">
+              82%
+            </td>
+
+            <td data-setting="dashboard-rain">
+              55%
+            </td>
+
+            <td data-setting="dashboard-precipitation">
+              2-4 mm
+            </td>
           </tr>
         
           <tr>
-            <td>Thursday 10 Nov</td>
-            <td>10°C</td>
-            <td>19 km/h</td>
+            <td>Thursday</td>
+
+            <td data-setting="dashboard-temperature">
+              10°C
+            </td>
+
+            <td data-setting="dashboard-minimum">
+              5°C
+            </td>
+
+            <td data-setting="dashboard-wind">
+              19 km/h
+            </td>
+
+            <td data-setting="dashboard-humidity">
+              85%
+            </td>
+
+            <td data-setting="dashboard-rain">
+              65%
+            </td>
+
+            <td data-setting="dashboard-precipitation">
+              3-5 mm
+            </td>
           </tr>
         
       </tbody>

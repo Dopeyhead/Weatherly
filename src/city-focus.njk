@@ -4,56 +4,133 @@ pagination:
   data: weatherData.cities
   size: 1
   alias: city
-permalink: "city-focus-{{ city.slug }}/index.html"
+permalink: "city-focus-{{ city.city | lower }}/index.html"
 eleventyComputed:
-  title: "Meteora - {{ city.name }} Weather"
+  title: "Meteora - {{ city.city }} Weather"
 ---
 
 <section class="section">
-  <a class="button is-light mb-5" href="/">Back to Dashboard</a>
 
   <header class="has-text-centered mb-6">
     <h1 class="title is-1 focus-heading">
-      {{ city.name }}, {{ city.country }}
+      {{ city.city }} Weather Focus
     </h1>
   </header>
 
   <h2 class="title is-3 section-heading">
-    {{ city.name }} Weather Overview
+    {{ city.city }} Weather Overview
   </h2>
 
   <div class="columns is-multiline is-centered">
-    {% for metric in city.metrics %}
-      <div class="column is-3">
-        <div class="box weather-box has-text-centered">
-          <p class="heading">{{ metric.label }}</p>
-          <p class="metric-value">{{ metric.value }}</p>
-        </div>
+
+    <div class="column is-3" 
+    data-city-variable="cityfocus-maxtemperature">
+      <div class="box weather-box has-text-centered">
+        <p class="heading">Maximum Temperature</p>
+        <p class="metric-value">{{ city.metrics[0]["Max Temperature"] }}</p>
       </div>
-    {% endfor %}
+    </div>
+
+    <div class="column is-3" 
+    data-city-variable="cityfocus-minimumtemperature">
+      <div class="box weather-box has-text-centered">
+        <p class="heading">Minimum Temperature</p>
+        <p class="metric-value">{{ city.metrics[0]["Min Temperature"] }}</p>
+      </div>
+    </div>
+
+    <div class="column is-3" 
+    data-city-variable="cityfocus-maxwind">
+      <div class="box weather-box has-text-centered">
+        <p class="heading">Maximum Wind</p>
+        <p class="metric-value">{{ city.metrics[0]["Max Wind"] }}</p>
+      </div>
+    </div>
+
+    <div class="column is-3" 
+    data-city-variable="cityfocus-humidity">
+      <div class="box weather-box has-text-centered">
+        <p class="heading">Humidity</p>
+        <p class="metric-value">{{ city.metrics[0]["Humidity"] }}</p>
+      </div>
+    </div>
+
+    <div class="column is-3" 
+    data-city-variable="cityfocus-chanceofrain">
+      <div class="box weather-box has-text-centered">
+        <p class="heading">Chance of Rain</p>
+        <p class="metric-value">{{ city.metrics[0]["Chance of Rain"] }}</p>
+      </div>
+    </div>
+
+    <div class="column is-3" 
+    data-city-variable="cityfocus-precipitation">
+      <div class="box weather-box has-text-centered">
+        <p class="heading">Precipitation</p>
+        <p class="metric-value">{{ city.metrics[0]["Precipitation"] }}</p>
+      </div>
+    </div>
+
   </div>
 
   <h2 class="title is-3 section-heading mt-5">
-    7-Day Estimated Forecast
+    7-Day Forecast
   </h2>
-
-  <p class="mb-3">{{ city.forecastPeriod }}</p>
 
   <div class="table-container forecast-table">
     <table class="table is-fullwidth is-striped is-hoverable">
       <thead>
         <tr>
           <th>Day</th>
-          <th>Maximum temperature</th>
-          <th>Maximum wind speed</th>
+          <th data-setting="dashboard-temperature">
+            Maximum temperature
+          </th>
+          <th data-setting="dashboard-minimum">
+            Minimum temperature
+          </th>
+          <th data-setting="dashboard-wind">
+            Maximum wind speed
+          </th>
+          <th data-setting="dashboard-humidity">
+            Humidity
+          </th>
+          <th data-setting="dashboard-rain">
+            Chance of rain
+          </th>
+          <th data-setting="dashboard-precipitation">
+            Precipitation
+          </th>
         </tr>
       </thead>
+
       <tbody>
-        {% for day in city.forecast %}
+        {% for day in city.metrics %}
           <tr>
-            <td>{{ day.day }}</td>
-            <td>{{ day.temperature }}</td>
-            <td>{{ day.wind }}</td>
+            <td>{{ day["Day"] }}</td>
+
+            <td data-setting="dashboard-temperature">
+              {{ day["Max Temperature"] }}
+            </td>
+
+            <td data-setting="dashboard-minimum">
+              {{ day["Min Temperature"] }}
+            </td>
+
+            <td data-setting="dashboard-wind">
+              {{ day["Max Wind"] }}
+            </td>
+
+            <td data-setting="dashboard-humidity">
+              {{ day["Humidity"] }}
+            </td>
+
+            <td data-setting="dashboard-rain">
+              {{ day["Chance of Rain"] }}
+            </td>
+
+            <td data-setting="dashboard-precipitation">
+              {{ day["Precipitation"] }}
+            </td>
           </tr>
         {% endfor %}
       </tbody>

@@ -1,16 +1,43 @@
-
-<a href="/city-focus-{{ city.slug }}/" class="city-link">
+<a href="/city-focus-{{ city.city | lower }}/" class="city-link">
   <div class="card weather-card">
+
     <div class="card-image">
       <figure class="image">
-        <img src="{{ city.image }}" alt="{{ city.name }}">
+        <img src="{{ city.image }}" alt="{{ city.city }}">
       </figure>
     </div>
 
     <div class="card-content">
-      <h2 class="title is-4">{{ city.name }}</h2>
-      <p class="temperature">{{ city.temperature }}</p>
-      <p>{{ city.country }}</p>
+      <h2 class="title is-4">{{ city.city }}</h2>
+
+      <div>
+
+        <p data-setting="dashboard-temperature">
+          Maximum Temperature: {{ city.metrics[0]["Max Temperature"] }}
+        </p>
+
+        <p data-setting="dashboard-minimum">
+          Minimum Temperature: {{ city.metrics[0]["Min Temperature"] }}
+        </p>
+
+        <p data-setting="dashboard-wind">
+          Maximum Wind: {{ city.metrics[0]["Max Wind"] }}
+        </p>
+
+        <p data-setting="dashboard-humidity">
+          Humidity: {{ city.metrics[0]["Humidity"] }}
+        </p>
+
+        <p data-setting="dashboard-rain">
+          Chance of Rain: {{ city.metrics[0]["Chance of Rain"] }}
+        </p>
+
+        <p data-setting="dashboard-precipitation">
+          Precipitation: {{ city.metrics[0]["Precipitation"] }}
+        </p>
+
+      </div>
     </div>
+
   </div>
 </a>

@@ -10,7 +10,8 @@ title: Meteora - Personalise Weather
 
   <div class="columns is-multiline is-centered dashboard-grid">
     {% for city in weatherData.cities %}
-      <div class="column is-4-desktop is-6-tablet">
+      <div class="column is-4-desktop is-6-tablet"
+           data-dashboard-city="{{ city.city }}">
         {% include "components/weather-card.njk" %}
       </div>
     {% endfor %}

@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Meteora - Settings</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+  
+<nav class="navbar" role="navigation" aria-label="main navigation">
+  <div class="navbar-brand">
+    <a class="navbar-item brand" href="/">Meteora</a>
+    </a>
+
+    <a
+      role="button"
+      class="navbar-burger"
+      aria-label="menu"
+      aria-expanded="false"
+      data-target="navbarMenu"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </a>
+  </div>
+
+  <div id="navbarMenu" class="navbar-menu">
+    <div class="navbar-end">
+      <a class="navbar-item" href="/index.html">Dashboard</a>
+      <a class="navbar-item" href="/settings/index.html">Settings</a>
+      <a class="navbar-item" href="/">About</a>
+    </div>
+  </div>
+</nav>
+
+  <main class="container is-fluid">
+    
+<section class="section">
+
+  <header class="page-header has-text-centered mb-6">
+    <h1 class="title is-1">Settings</h1>
+  </header>
+
+  <div class="columns">
+
+    <!-- COLUMN 1: City focus weather settings -->
+    <div class="column">
+      <div class="box weather-box">
+
+        <h2 class="title is-4 section-heading">
+          Select weather variables to be shown in city focus
+        </h2>
+
+        <div class="setting-row is-flex is-align-items-center is-justify-content-space-between py-3">
+          <span>Maximum Temperature</span>
+          <label class="switch">
+            <input type="checkbox" class="city-variable" id="cityfocus-maxtemperature" checked>
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row is-flex is-align-items-center is-justify-content-space-between py-3">
+          <span>Minimum Temperature</span>
+          <label class="switch">
+            <input type="checkbox" class="city-variable" id="cityfocus-minimumtemperature" checked>
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row is-flex is-align-items-center is-justify-content-space-between py-3">
+          <span>Maximum Wind</span>
+          <label class="switch">
+            <input type="checkbox" class="city-variable" id="cityfocus-maxwind" checked>
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row is-flex is-align-items-center is-justify-content-space-between py-3">
+          <span>Humidity</span>
+          <label class="switch">
+            <input type="checkbox" class="city-variable" id="cityfocus-humidity" checked>
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row is-flex is-align-items-center is-justify-content-space-between py-3">
+          <span>Chance of Rain</span>
+          <label class="switch">
+            <input type="checkbox" class="city-variable" id="cityfocus-chanceofrain" checked>
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row is-flex is-align-items-center is-justify-content-space-between py-3">
+          <span>Precipitation</span>
+          <label class="switch">
+            <input type="checkbox" class="city-variable" id="cityfocus-precipitation" checked>
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- COLUMN 2: Dashboard and 7 day forecast settings -->
+    <div class="column">
+      <div class="box weather-box">
+
+        <h2 class="title is-4 section-heading">
+          Select two variables to be seen on dashboard and 7 day forecast
+        </h2>
+
+        <div class="setting-row is-flex is-align-items-center is-justify-content-space-between py-3">
+          <label for="dashboard-temperature">Maximum Temperature</label>
+          <input class="dashboard-variable" type="checkbox" id="dashboard-temperature" checked>
+        </div>
+
+        <div class="setting-row is-flex is-align-items-center is-justify-content-space-between py-3">
+          <label for="dashboard-minimum">Minimum Temperature</label>
+          <input class="dashboard-variable" type="checkbox" id="dashboard-minimum" checked>
+        </div>
+
+        <div class="setting-row is-flex is-align-items-center is-justify-content-space-between py-3">
+          <label for="dashboard-wind">Maximum Wind</label>
+          <input class="dashboard-variable" type="checkbox" id="dashboard-wind">
+        </div>
+
+        <div class="setting-row is-flex is-align-items-center is-justify-content-space-between py-3">
+          <label for="dashboard-humidity">Humidity</label>
+          <input class="dashboard-variable" type="checkbox" id="dashboard-humidity">
+        </div>
+
+        <div class="setting-row is-flex is-align-items-center is-justify-content-space-between py-3">
+          <label for="dashboard-rain">Chance of Rain</label>
+          <input class="dashboard-variable" type="checkbox" id="dashboard-rain">
+        </div>
+
+        <div class="setting-row is-flex is-align-items-center is-justify-content-space-between py-3">
+          <label for="dashboard-precipitation">Precipitation</label>
+          <input class="dashboard-variable" type="checkbox" id="dashboard-precipitation">
+        </div>
+
+        <p class="notification is-info is-light mt-4 has-text-centered has-text-weight-bold"
+           id="selectionCount"
+           aria-live="polite">
+          2 of 2 variables selected
+        </p>
+
+      </div>
+    </div>
+
+
+    <!-- COLUMN 3: Dashboard cities seen -->
+    <div class="column">
+      <div class="box weather-box">
+
+        <h2 class="title is-4 section-heading">
+          Cities shown on dashboard
+        </h2>
+
+        
+
+          <div class="setting-row is-flex is-align-items-center is-justify-content-space-between py-3">
+            <span>Dublin</span>
+
+            <label class="switch">
+              <input type="checkbox" class="city-toggle" data-city="Dublin" checked>
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+        
+
+          <div class="setting-row is-flex is-align-items-center is-justify-content-space-between py-3">
+            <span>London</span>
+
+            <label class="switch">
+              <input type="checkbox" class="city-toggle" data-city="London" checked>
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+        
+
+          <div class="setting-row is-flex is-align-items-center is-justify-content-space-between py-3">
+            <span>Paris</span>
+
+            <label class="switch">
+              <input type="checkbox" class="city-toggle" data-city="Paris" checked>
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+        
+
+          <div class="setting-row is-flex is-align-items-center is-justify-content-space-between py-3">
+            <span>Rome</span>
+
+            <label class="switch">
+              <input type="checkbox" class="city-toggle" data-city="Rome" checked>
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+        
+
+          <div class="setting-row is-flex is-align-items-center is-justify-content-space-between py-3">
+            <span>Berlin</span>
+
+            <label class="switch">
+              <input type="checkbox" class="city-toggle" data-city="Berlin" checked>
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+        
+
+          <div class="setting-row is-flex is-align-items-center is-justify-content-space-between py-3">
+            <span>Madrid</span>
+
+            <label class="switch">
+              <input type="checkbox" class="city-toggle" data-city="Madrid" checked>
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+        
+
+          <div class="setting-row is-flex is-align-items-center is-justify-content-space-between py-3">
+            <span>Amsterdam</span>
+
+            <label class="switch">
+              <input type="checkbox" class="city-toggle" data-city="Amsterdam" checked>
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+        
+
+          <div class="setting-row is-flex is-align-items-center is-justify-content-space-between py-3">
+            <span>Athens</span>
+
+            <label class="switch">
+              <input type="checkbox" class="city-toggle" data-city="Athens" checked>
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+        
+
+          <div class="setting-row is-flex is-align-items-center is-justify-content-space-between py-3">
+            <span>Stockholm</span>
+
+            <label class="switch">
+              <input type="checkbox" class="city-toggle" data-city="Stockholm" checked>
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+
+        
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+  </main>
+
+  
+<footer class="footer">
+  <div class="content has-text-centered">
+    <p>
+      <strong>Meteora</strong> - Personalise Weather
+    </p>
+    <p>Details of app, data usage and creators.</p>
+  </div>
+</footer>
+
+
+  <script src="/js/main.js"></script>
+
+</body>
+</html>

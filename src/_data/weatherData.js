@@ -1,646 +1,628 @@
-/**
- * Shared Weatherly content for the dashboard and city-focus pages.
- * Values are the estimates supplied in the original city-focus HTML pages.
- */
+
+const cities = [
+    {
+        city: "Dublin",
+        image: "/images/dublin.avif",
+        metrics: [
+            {
+                "Day": "Friday",
+                "Max Temperature": "11°C",
+                "Min Temperature": "6°C",
+                "Max Wind": "20 km/h",
+                "Humidity": "84%",
+                "Chance of Rain": "65%",
+                "Precipitation": "3-6 mm"
+            },
+            {
+                "Day": "Saturday",
+                "Max Temperature": "12°C",
+                "Min Temperature": "8°C",
+                "Max Wind": "25 km/h",
+                "Humidity": "79%",
+                "Chance of Rain": "55%",
+                "Precipitation": "2-4 mm"
+            },
+            {
+                "Day": "Sunday",
+                "Max Temperature": "10°C",
+                "Min Temperature": "5°C",
+                "Max Wind": "18 km/h",
+                "Humidity": "87%",
+                "Chance of Rain": "75%",
+                "Precipitation": "4-7 mm"
+            },
+            {
+                "Day": "Monday",
+                "Max Temperature": "11°C",
+                "Min Temperature": "7°C",
+                "Max Wind": "22 km/h",
+                "Humidity": "90%",
+                "Chance of Rain": "80%",
+                "Precipitation": "5-8 mm"
+            },
+            {
+                "Day": "Tuesday",
+                "Max Temperature": "12°C",
+                "Min Temperature": "6°C",
+                "Max Wind": "24 km/h",
+                "Humidity": "76%",
+                "Chance of Rain": "45%",
+                "Precipitation": "1-3 mm"
+            },
+            {
+                "Day": "Wednesday",
+                "Max Temperature": "10°C",
+                "Min Temperature": "5°C",
+                "Max Wind": "16 km/h",
+                "Humidity": "82%",
+                "Chance of Rain": "60%",
+                "Precipitation": "2-4 mm"
+            },
+            {
+                "Day": "Thursday",
+                "Max Temperature": "11°C",
+                "Min Temperature": "6°C",
+                "Max Wind": "19 km/h",
+                "Humidity": "88%",
+                "Chance of Rain": "70%",
+                "Precipitation": "3-5 mm"
+            }
+        ]
+    },
+    {
+        city: "London",
+        image: "/images/london.avif",
+        metrics: [
+            {
+                "Day": "Friday",
+                "Max Temperature": "12°C",
+                "Min Temperature": "6°C",
+                "Max Wind": "17 km/h",
+                "Humidity": "78%",
+                "Chance of Rain": "40%",
+                "Precipitation": "1-2 mm"
+            },
+            {
+                "Day": "Saturday",
+                "Max Temperature": "13°C",
+                "Min Temperature": "7°C",
+                "Max Wind": "20 km/h",
+                "Humidity": "75%",
+                "Chance of Rain": "35%",
+                "Precipitation": "0-2 mm"
+            },
+            {
+                "Day": "Sunday",
+                "Max Temperature": "11°C",
+                "Min Temperature": "5°C",
+                "Max Wind": "15 km/h",
+                "Humidity": "82%",
+                "Chance of Rain": "55%",
+                "Precipitation": "2-3 mm"
+            },
+            {
+                "Day": "Monday",
+                "Max Temperature": "12°C",
+                "Min Temperature": "7°C",
+                "Max Wind": "18 km/h",
+                "Humidity": "86%",
+                "Chance of Rain": "65%",
+                "Precipitation": "3-5 mm"
+            },
+            {
+                "Day": "Tuesday",
+                "Max Temperature": "13°C",
+                "Min Temperature": "8°C",
+                "Max Wind": "21 km/h",
+                "Humidity": "73%",
+                "Chance of Rain": "30%",
+                "Precipitation": "0-1 mm"
+            },
+            {
+                "Day": "Wednesday",
+                "Max Temperature": "11°C",
+                "Min Temperature": "5°C",
+                "Max Wind": "14 km/h",
+                "Humidity": "80%",
+                "Chance of Rain": "45%",
+                "Precipitation": "1-3 mm"
+            },
+            {
+                "Day": "Thursday",
+                "Max Temperature": "12°C",
+                "Min Temperature": "6°C",
+                "Max Wind": "16 km/h",
+                "Humidity": "84%",
+                "Chance of Rain": "60%",
+                "Precipitation": "2-4 mm"
+            }
+        ]
+    },
+    {
+        city: "Paris",
+        image: "/images/paris.avif",
+        metrics: [
+            {
+                "Day": "Friday",
+                "Max Temperature": "12°C",
+                "Min Temperature": "6°C",
+                "Max Wind": "13 km/h",
+                "Humidity": "76%",
+                "Chance of Rain": "35%",
+                "Precipitation": "1-2 mm"
+            },
+            {
+                "Day": "Saturday",
+                "Max Temperature": "13°C",
+                "Min Temperature": "7°C",
+                "Max Wind": "15 km/h",
+                "Humidity": "72%",
+                "Chance of Rain": "25%",
+                "Precipitation": "0-1 mm"
+            },
+            {
+                "Day": "Sunday",
+                "Max Temperature": "11°C",
+                "Min Temperature": "5°C",
+                "Max Wind": "12 km/h",
+                "Humidity": "80%",
+                "Chance of Rain": "45%",
+                "Precipitation": "1-3 mm"
+            },
+            {
+                "Day": "Monday",
+                "Max Temperature": "12°C",
+                "Min Temperature": "6°C",
+                "Max Wind": "14 km/h",
+                "Humidity": "84%",
+                "Chance of Rain": "55%",
+                "Precipitation": "2-4 mm"
+            },
+            {
+                "Day": "Tuesday",
+                "Max Temperature": "13°C",
+                "Min Temperature": "8°C",
+                "Max Wind": "16 km/h",
+                "Humidity": "70%",
+                "Chance of Rain": "20%",
+                "Precipitation": "0-1 mm"
+            },
+            {
+                "Day": "Wednesday",
+                "Max Temperature": "11°C",
+                "Min Temperature": "6°C",
+                "Max Wind": "11 km/h",
+                "Humidity": "78%",
+                "Chance of Rain": "40%",
+                "Precipitation": "1-2 mm"
+            },
+            {
+                "Day": "Thursday",
+                "Max Temperature": "12°C",
+                "Min Temperature": "7°C",
+                "Max Wind": "13 km/h",
+                "Humidity": "82%",
+                "Chance of Rain": "50%",
+                "Precipitation": "2-3 mm"
+            }
+        ]
+    },
+    {
+        city: "Rome",
+        image: "/images/rome.avif",
+        metrics: [
+            {
+                "Day": "Friday",
+                "Max Temperature": "17°C",
+                "Min Temperature": "10°C",
+                "Max Wind": "11 km/h",
+                "Humidity": "72%",
+                "Chance of Rain": "30%",
+                "Precipitation": "1-3 mm"
+            },
+            {
+                "Day": "Saturday",
+                "Max Temperature": "18°C",
+                "Min Temperature": "11°C",
+                "Max Wind": "13 km/h",
+                "Humidity": "68%",
+                "Chance of Rain": "20%",
+                "Precipitation": "0-1 mm"
+            },
+            {
+                "Day": "Sunday",
+                "Max Temperature": "16°C",
+                "Min Temperature": "9°C",
+                "Max Wind": "10 km/h",
+                "Humidity": "75%",
+                "Chance of Rain": "45%",
+                "Precipitation": "2-4 mm"
+            },
+            {
+                "Day": "Monday",
+                "Max Temperature": "17°C",
+                "Min Temperature": "10°C",
+                "Max Wind": "12 km/h",
+                "Humidity": "80%",
+                "Chance of Rain": "55%",
+                "Precipitation": "3-6 mm"
+            },
+            {
+                "Day": "Tuesday",
+                "Max Temperature": "18°C",
+                "Min Temperature": "12°C",
+                "Max Wind": "14 km/h",
+                "Humidity": "65%",
+                "Chance of Rain": "15%",
+                "Precipitation": "0-1 mm"
+            },
+            {
+                "Day": "Wednesday",
+                "Max Temperature": "16°C",
+                "Min Temperature": "9°C",
+                "Max Wind": "9 km/h",
+                "Humidity": "73%",
+                "Chance of Rain": "35%",
+                "Precipitation": "1-3 mm"
+            },
+            {
+                "Day": "Thursday",
+                "Max Temperature": "17°C",
+                "Min Temperature": "10°C",
+                "Max Wind": "11 km/h",
+                "Humidity": "78%",
+                "Chance of Rain": "50%",
+                "Precipitation": "2-5 mm"
+            }
+        ]
+    },
+    {
+        city: "Berlin",
+        image: "/images/berlin.avif",
+        metrics: [
+            {
+                "Day": "Friday",
+                "Max Temperature": "9°C",
+                "Min Temperature": "3°C",
+                "Max Wind": "15 km/h",
+                "Humidity": "78%",
+                "Chance of Rain": "40%",
+                "Precipitation": "1-2 mm"
+            },
+            {
+                "Day": "Saturday",
+                "Max Temperature": "10°C",
+                "Min Temperature": "4°C",
+                "Max Wind": "18 km/h",
+                "Humidity": "74%",
+                "Chance of Rain": "35%",
+                "Precipitation": "1-2 mm"
+            },
+            {
+                "Day": "Sunday",
+                "Max Temperature": "8°C",
+                "Min Temperature": "2°C",
+                "Max Wind": "13 km/h",
+                "Humidity": "83%",
+                "Chance of Rain": "50%",
+                "Precipitation": "2-3 mm"
+            },
+            {
+                "Day": "Monday",
+                "Max Temperature": "9°C",
+                "Min Temperature": "3°C",
+                "Max Wind": "16 km/h",
+                "Humidity": "85%",
+                "Chance of Rain": "55%",
+                "Precipitation": "2-4 mm"
+            },
+            {
+                "Day": "Tuesday",
+                "Max Temperature": "10°C",
+                "Min Temperature": "5°C",
+                "Max Wind": "19 km/h",
+                "Humidity": "72%",
+                "Chance of Rain": "25%",
+                "Precipitation": "0-1 mm"
+            },
+            {
+                "Day": "Wednesday",
+                "Max Temperature": "8°C",
+                "Min Temperature": "2°C",
+                "Max Wind": "12 km/h",
+                "Humidity": "80%",
+                "Chance of Rain": "45%",
+                "Precipitation": "1-3 mm"
+            },
+            {
+                "Day": "Thursday",
+                "Max Temperature": "9°C",
+                "Min Temperature": "3°C",
+                "Max Wind": "14 km/h",
+                "Humidity": "82%",
+                "Chance of Rain": "40%",
+                "Precipitation": "1-2 mm"
+            }
+        ]
+    },
+    {
+        city: "Madrid",
+        image: "/images/madrid.avif",
+        metrics: [
+            {
+                "Day": "Friday",
+                "Max Temperature": "14°C",
+                "Min Temperature": "6°C",
+                "Max Wind": "10 km/h",
+                "Humidity": "60%",
+                "Chance of Rain": "20%",
+                "Precipitation": "0-1 mm"
+            },
+            {
+                "Day": "Saturday",
+                "Max Temperature": "15°C",
+                "Min Temperature": "7°C",
+                "Max Wind": "12 km/h",
+                "Humidity": "55%",
+                "Chance of Rain": "15%",
+                "Precipitation": "0-1 mm"
+            },
+            {
+                "Day": "Sunday",
+                "Max Temperature": "13°C",
+                "Min Temperature": "5°C",
+                "Max Wind": "9 km/h",
+                "Humidity": "65%",
+                "Chance of Rain": "25%",
+                "Precipitation": "1-2 mm"
+            },
+            {
+                "Day": "Monday",
+                "Max Temperature": "14°C",
+                "Min Temperature": "6°C",
+                "Max Wind": "11 km/h",
+                "Humidity": "62%",
+                "Chance of Rain": "20%",
+                "Precipitation": "0-1 mm"
+            },
+            {
+                "Day": "Tuesday",
+                "Max Temperature": "15°C",
+                "Min Temperature": "7°C",
+                "Max Wind": "13 km/h",
+                "Humidity": "50%",
+                "Chance of Rain": "10%",
+                "Precipitation": "0 mm"
+            },
+            {
+                "Day": "Wednesday",
+                "Max Temperature": "13°C",
+                "Min Temperature": "5°C",
+                "Max Wind": "8 km/h",
+                "Humidity": "68%",
+                "Chance of Rain": "30%",
+                "Precipitation": "1-2 mm"
+            },
+            {
+                "Day": "Thursday",
+                "Max Temperature": "14°C",
+                "Min Temperature": "6°C",
+                "Max Wind": "10 km/h",
+                "Humidity": "64%",
+                "Chance of Rain": "25%",
+                "Precipitation": "0-1 mm"
+            }
+        ]
+    },
+    {
+        city: "Amsterdam",
+        image: "/images/amsterdam.avif",
+        metrics: [
+            {
+                "Day": "Friday",
+                "Max Temperature": "10°C",
+                "Min Temperature": "5°C",
+                "Max Wind": "20 km/h",
+                "Humidity": "83%",
+                "Chance of Rain": "60%",
+                "Precipitation": "3-5 mm"
+            },
+            {
+                "Day": "Saturday",
+                "Max Temperature": "11°C",
+                "Min Temperature": "6°C",
+                "Max Wind": "24 km/h",
+                "Humidity": "80%",
+                "Chance of Rain": "55%",
+                "Precipitation": "2-4 mm"
+            },
+            {
+                "Day": "Sunday",
+                "Max Temperature": "9°C",
+                "Min Temperature": "4°C",
+                "Max Wind": "17 km/h",
+                "Humidity": "86%",
+                "Chance of Rain": "70%",
+                "Precipitation": "4-6 mm"
+            },
+            {
+                "Day": "Monday",
+                "Max Temperature": "10°C",
+                "Min Temperature": "5°C",
+                "Max Wind": "21 km/h",
+                "Humidity": "88%",
+                "Chance of Rain": "65%",
+                "Precipitation": "3-5 mm"
+            },
+            {
+                "Day": "Tuesday",
+                "Max Temperature": "11°C",
+                "Min Temperature": "7°C",
+                "Max Wind": "23 km/h",
+                "Humidity": "77%",
+                "Chance of Rain": "40%",
+                "Precipitation": "1-2 mm"
+            },
+            {
+                "Day": "Wednesday",
+                "Max Temperature": "9°C",
+                "Min Temperature": "4°C",
+                "Max Wind": "16 km/h",
+                "Humidity": "82%",
+                "Chance of Rain": "55%",
+                "Precipitation": "2-4 mm"
+            },
+            {
+                "Day": "Thursday",
+                "Max Temperature": "10°C",
+                "Min Temperature": "5°C",
+                "Max Wind": "19 km/h",
+                "Humidity": "85%",
+                "Chance of Rain": "65%",
+                "Precipitation": "3-5 mm"
+            }
+        ]
+    },
+    {
+        city: "Athens",
+        image: "/images/athens.avif",
+        metrics: [
+            {
+                "Day": "Friday",
+                "Max Temperature": "18°C",
+                "Min Temperature": "12°C",
+                "Max Wind": "12 km/h",
+                "Humidity": "67%",
+                "Chance of Rain": "25%",
+                "Precipitation": "1-2 mm"
+            },
+            {
+                "Day": "Saturday",
+                "Max Temperature": "19°C",
+                "Min Temperature": "13°C",
+                "Max Wind": "14 km/h",
+                "Humidity": "63%",
+                "Chance of Rain": "20%",
+                "Precipitation": "0-1 mm"
+            },
+            {
+                "Day": "Sunday",
+                "Max Temperature": "17°C",
+                "Min Temperature": "11°C",
+                "Max Wind": "11 km/h",
+                "Humidity": "70%",
+                "Chance of Rain": "35%",
+                "Precipitation": "1-3 mm"
+            },
+            {
+                "Day": "Monday",
+                "Max Temperature": "18°C",
+                "Min Temperature": "12°C",
+                "Max Wind": "13 km/h",
+                "Humidity": "74%",
+                "Chance of Rain": "40%",
+                "Precipitation": "2-4 mm"
+            },
+            {
+                "Day": "Tuesday",
+                "Max Temperature": "19°C",
+                "Min Temperature": "14°C",
+                "Max Wind": "15 km/h",
+                "Humidity": "60%",
+                "Chance of Rain": "15%",
+                "Precipitation": "0-1 mm"
+            },
+            {
+                "Day": "Wednesday",
+                "Max Temperature": "17°C",
+                "Min Temperature": "11°C",
+                "Max Wind": "10 km/h",
+                "Humidity": "68%",
+                "Chance of Rain": "30%",
+                "Precipitation": "1-2 mm"
+            },
+            {
+                "Day": "Thursday",
+                "Max Temperature": "18°C",
+                "Min Temperature": "12°C",
+                "Max Wind": "12 km/h",
+                "Humidity": "72%",
+                "Chance of Rain": "35%",
+                "Precipitation": "1-3 mm"
+            }
+        ]
+    },
+    {
+        city: "Stockholm",
+        image: "/images/stockholm.avif",
+        metrics: [
+            {
+                "Day": "Friday",
+                "Max Temperature": "5°C",
+                "Min Temperature": "1°C",
+                "Max Wind": "16 km/h",
+                "Humidity": "82%",
+                "Chance of Rain": "40%",
+                "Precipitation": "1-2 mm"
+            },
+            {
+                "Day": "Saturday",
+                "Max Temperature": "6°C",
+                "Min Temperature": "2°C",
+                "Max Wind": "19 km/h",
+                "Humidity": "78%",
+                "Chance of Rain": "35%",
+                "Precipitation": "0-1 mm"
+            },
+            {
+                "Day": "Sunday",
+                "Max Temperature": "4°C",
+                "Min Temperature": "0°C",
+                "Max Wind": "14 km/h",
+                "Humidity": "85%",
+                "Chance of Rain": "50%",
+                "Precipitation": "1-3 mm"
+            },
+            {
+                "Day": "Monday",
+                "Max Temperature": "5°C",
+                "Min Temperature": "1°C",
+                "Max Wind": "17 km/h",
+                "Humidity": "88%",
+                "Chance of Rain": "55%",
+                "Precipitation": "2-3 mm"
+            },
+            {
+                "Day": "Tuesday",
+                "Max Temperature": "6°C",
+                "Min Temperature": "2°C",
+                "Max Wind": "20 km/h",
+                "Humidity": "76%",
+                "Chance of Rain": "30%",
+                "Precipitation": "0-1 mm"
+            },
+            {
+                "Day": "Wednesday",
+                "Max Temperature": "4°C",
+                "Min Temperature": "-1°C",
+                "Max Wind": "13 km/h",
+                "Humidity": "83%",
+                "Chance of Rain": "45%",
+                "Precipitation": "1-2 mm"
+            },
+            {
+                "Day": "Thursday",
+                "Max Temperature": "5°C",
+                "Min Temperature": "1°C",
+                "Max Wind": "15 km/h",
+                "Humidity": "80%",
+                "Chance of Rain": "40%",
+                "Precipitation": "1-2 mm"
+            }
+        ]
+    }
+];
+
 module.exports = {
-  cities: [
-  {
-    "slug": "dublin",
-    "name": "Dublin",
-    "country": "Ireland",
-    "image": "/images/dublin.avif",
-    "temperature": "11°C",
-    "wind": "22 km/h",
-    "metrics": [
-      {
-        "label": "Typical daytime high",
-        "value": "11°C"
-      },
-      {
-        "label": "Typical night low",
-        "value": "6°C"
-      },
-      {
-        "label": "Relative humidity",
-        "value": "84%"
-      },
-      {
-        "label": "Average wind",
-        "value": "22 km/h"
-      },
-      {
-        "label": "Rainfall outlook",
-        "value": "3–6 mm"
-      },
-      {
-        "label": "Chance of rain",
-        "value": "60–75%"
-      }
-    ],
-    "forecastPeriod": "Friday 4 November – Thursday 10 November",
-    "forecast": [
-      {
-        "day": "Friday 4 Nov",
-        "temperature": "11°C",
-        "wind": "20 km/h"
-      },
-      {
-        "day": "Saturday 5 Nov",
-        "temperature": "12°C",
-        "wind": "25 km/h"
-      },
-      {
-        "day": "Sunday 6 Nov",
-        "temperature": "10°C",
-        "wind": "18 km/h"
-      },
-      {
-        "day": "Monday 7 Nov",
-        "temperature": "11°C",
-        "wind": "22 km/h"
-      },
-      {
-        "day": "Tuesday 8 Nov",
-        "temperature": "12°C",
-        "wind": "24 km/h"
-      },
-      {
-        "day": "Wednesday 9 Nov",
-        "temperature": "10°C",
-        "wind": "16 km/h"
-      },
-      {
-        "day": "Thursday 10 Nov",
-        "temperature": "11°C",
-        "wind": "19 km/h"
-      }
-    ]
-  },
-  {
-    "slug": "london",
-    "name": "London",
-    "country": "United Kingdom",
-    "image": "/images/london.avif",
-    "temperature": "12°C",
-    "wind": "18 km/h",
-    "metrics": [
-      {
-        "label": "Typical daytime high",
-        "value": "12°C"
-      },
-      {
-        "label": "Typical night low",
-        "value": "7°C"
-      },
-      {
-        "label": "Relative humidity",
-        "value": "82%"
-      },
-      {
-        "label": "Average wind",
-        "value": "18 km/h"
-      },
-      {
-        "label": "Rainfall outlook",
-        "value": "2–5 mm"
-      },
-      {
-        "label": "Chance of rain",
-        "value": "50–70%"
-      }
-    ],
-    "forecastPeriod": "Friday 4 November – Thursday 10 November",
-    "forecast": [
-      {
-        "day": "Friday 4 Nov",
-        "temperature": "12°C",
-        "wind": "17 km/h"
-      },
-      {
-        "day": "Saturday 5 Nov",
-        "temperature": "13°C",
-        "wind": "20 km/h"
-      },
-      {
-        "day": "Sunday 6 Nov",
-        "temperature": "11°C",
-        "wind": "15 km/h"
-      },
-      {
-        "day": "Monday 7 Nov",
-        "temperature": "12°C",
-        "wind": "18 km/h"
-      },
-      {
-        "day": "Tuesday 8 Nov",
-        "temperature": "13°C",
-        "wind": "21 km/h"
-      },
-      {
-        "day": "Wednesday 9 Nov",
-        "temperature": "11°C",
-        "wind": "14 km/h"
-      },
-      {
-        "day": "Thursday 10 Nov",
-        "temperature": "12°C",
-        "wind": "16 km/h"
-      }
-    ]
-  },
-  {
-    "slug": "paris",
-    "name": "Paris",
-    "country": "France",
-    "image": "/images/paris.avif",
-    "temperature": "12°C",
-    "wind": "14 km/h",
-    "metrics": [
-      {
-        "label": "Typical daytime high",
-        "value": "12°C"
-      },
-      {
-        "label": "Typical night low",
-        "value": "7°C"
-      },
-      {
-        "label": "Relative humidity",
-        "value": "78%"
-      },
-      {
-        "label": "Average wind",
-        "value": "14 km/h"
-      },
-      {
-        "label": "Rainfall outlook",
-        "value": "1–4 mm"
-      },
-      {
-        "label": "Chance of rain",
-        "value": "35–55%"
-      }
-    ],
-    "forecastPeriod": "Friday 4 November – Thursday 10 November",
-    "forecast": [
-      {
-        "day": "Friday 4 Nov",
-        "temperature": "12°C",
-        "wind": "13 km/h"
-      },
-      {
-        "day": "Saturday 5 Nov",
-        "temperature": "13°C",
-        "wind": "15 km/h"
-      },
-      {
-        "day": "Sunday 6 Nov",
-        "temperature": "11°C",
-        "wind": "12 km/h"
-      },
-      {
-        "day": "Monday 7 Nov",
-        "temperature": "12°C",
-        "wind": "14 km/h"
-      },
-      {
-        "day": "Tuesday 8 Nov",
-        "temperature": "13°C",
-        "wind": "16 km/h"
-      },
-      {
-        "day": "Wednesday 9 Nov",
-        "temperature": "11°C",
-        "wind": "11 km/h"
-      },
-      {
-        "day": "Thursday 10 Nov",
-        "temperature": "12°C",
-        "wind": "13 km/h"
-      }
-    ]
-  },
-  {
-    "slug": "rome",
-    "name": "Rome",
-    "country": "Italy",
-    "image": "/images/rome.avif",
-    "temperature": "17°C",
-    "wind": "12 km/h",
-    "metrics": [
-      {
-        "label": "Typical daytime high",
-        "value": "17°C"
-      },
-      {
-        "label": "Typical night low",
-        "value": "10°C"
-      },
-      {
-        "label": "Relative humidity",
-        "value": "72%"
-      },
-      {
-        "label": "Average wind",
-        "value": "12 km/h"
-      },
-      {
-        "label": "Rainfall outlook",
-        "value": "1–4 mm"
-      },
-      {
-        "label": "Chance of rain",
-        "value": "30–50%"
-      }
-    ],
-    "forecastPeriod": "Friday 4 November – Thursday 10 November",
-    "forecast": [
-      {
-        "day": "Friday 4 Nov",
-        "temperature": "17°C",
-        "wind": "11 km/h"
-      },
-      {
-        "day": "Saturday 5 Nov",
-        "temperature": "18°C",
-        "wind": "13 km/h"
-      },
-      {
-        "day": "Sunday 6 Nov",
-        "temperature": "16°C",
-        "wind": "10 km/h"
-      },
-      {
-        "day": "Monday 7 Nov",
-        "temperature": "17°C",
-        "wind": "12 km/h"
-      },
-      {
-        "day": "Tuesday 8 Nov",
-        "temperature": "18°C",
-        "wind": "14 km/h"
-      },
-      {
-        "day": "Wednesday 9 Nov",
-        "temperature": "16°C",
-        "wind": "9 km/h"
-      },
-      {
-        "day": "Thursday 10 Nov",
-        "temperature": "17°C",
-        "wind": "11 km/h"
-      }
-    ]
-  },
-  {
-    "slug": "berlin",
-    "name": "Berlin",
-    "country": "Germany",
-    "image": "/images/berlin.avif",
-    "temperature": "9°C",
-    "wind": "16 km/h",
-    "metrics": [
-      {
-        "label": "Typical daytime high",
-        "value": "9°C"
-      },
-      {
-        "label": "Typical night low",
-        "value": "4°C"
-      },
-      {
-        "label": "Relative humidity",
-        "value": "80%"
-      },
-      {
-        "label": "Average wind",
-        "value": "16 km/h"
-      },
-      {
-        "label": "Rainfall outlook",
-        "value": "2–5 mm"
-      },
-      {
-        "label": "Chance of rain",
-        "value": "45–65%"
-      }
-    ],
-    "forecastPeriod": "Friday 4 November – Thursday 10 November",
-    "forecast": [
-      {
-        "day": "Friday 4 Nov",
-        "temperature": "9°C",
-        "wind": "15 km/h"
-      },
-      {
-        "day": "Saturday 5 Nov",
-        "temperature": "10°C",
-        "wind": "18 km/h"
-      },
-      {
-        "day": "Sunday 6 Nov",
-        "temperature": "8°C",
-        "wind": "13 km/h"
-      },
-      {
-        "day": "Monday 7 Nov",
-        "temperature": "9°C",
-        "wind": "16 km/h"
-      },
-      {
-        "day": "Tuesday 8 Nov",
-        "temperature": "10°C",
-        "wind": "19 km/h"
-      },
-      {
-        "day": "Wednesday 9 Nov",
-        "temperature": "8°C",
-        "wind": "12 km/h"
-      }
-    ]
-  },
-  {
-    "slug": "madrid",
-    "name": "Madrid",
-    "country": "Spain",
-    "image": "/images/madrid.avif",
-    "temperature": "14°C",
-    "wind": "11 km/h",
-    "metrics": [
-      {
-        "label": "Typical daytime high",
-        "value": "14°C"
-      },
-      {
-        "label": "Typical night low",
-        "value": "6°C"
-      },
-      {
-        "label": "Relative humidity",
-        "value": "60%"
-      },
-      {
-        "label": "Average wind",
-        "value": "11 km/h"
-      },
-      {
-        "label": "Rainfall outlook",
-        "value": "0–2 mm"
-      },
-      {
-        "label": "Chance of rain",
-        "value": "15–30%"
-      }
-    ],
-    "forecastPeriod": "Friday 4 November – Thursday 10 November",
-    "forecast": [
-      {
-        "day": "Friday 4 Nov",
-        "temperature": "14°C",
-        "wind": "10 km/h"
-      },
-      {
-        "day": "Saturday 5 Nov",
-        "temperature": "15°C",
-        "wind": "12 km/h"
-      },
-      {
-        "day": "Sunday 6 Nov",
-        "temperature": "13°C",
-        "wind": "9 km/h"
-      },
-      {
-        "day": "Monday 7 Nov",
-        "temperature": "14°C",
-        "wind": "11 km/h"
-      },
-      {
-        "day": "Tuesday 8 Nov",
-        "temperature": "15°C",
-        "wind": "13 km/h"
-      },
-      {
-        "day": "Wednesday 9 Nov",
-        "temperature": "13°C",
-        "wind": "8 km/h"
-      }
-    ]
-  },
-  {
-    "slug": "amsterdam",
-    "name": "Amsterdam",
-    "country": "Netherlands",
-    "image": "/images/amsterdam.avif",
-    "temperature": "10°C",
-    "wind": "21 km/h",
-    "metrics": [
-      {
-        "label": "Typical daytime high",
-        "value": "10°C"
-      },
-      {
-        "label": "Typical night low",
-        "value": "6°C"
-      },
-      {
-        "label": "Relative humidity",
-        "value": "85%"
-      },
-      {
-        "label": "Average wind",
-        "value": "21 km/h"
-      },
-      {
-        "label": "Rainfall outlook",
-        "value": "3–7 mm"
-      },
-      {
-        "label": "Chance of rain",
-        "value": "60–75%"
-      }
-    ],
-    "forecastPeriod": "Friday 4 November – Thursday 10 November",
-    "forecast": [
-      {
-        "day": "Friday 4 Nov",
-        "temperature": "10°C",
-        "wind": "20 km/h"
-      },
-      {
-        "day": "Saturday 5 Nov",
-        "temperature": "11°C",
-        "wind": "24 km/h"
-      },
-      {
-        "day": "Sunday 6 Nov",
-        "temperature": "9°C",
-        "wind": "17 km/h"
-      },
-      {
-        "day": "Monday 7 Nov",
-        "temperature": "10°C",
-        "wind": "21 km/h"
-      },
-      {
-        "day": "Tuesday 8 Nov",
-        "temperature": "11°C",
-        "wind": "23 km/h"
-      },
-      {
-        "day": "Wednesday 9 Nov",
-        "temperature": "9°C",
-        "wind": "16 km/h"
-      },
-      {
-        "day": "Thursday 10 Nov",
-        "temperature": "10°C",
-        "wind": "19 km/h"
-      }
-    ]
-  },
-  {
-    "slug": "athens",
-    "name": "Athens",
-    "country": "Greece",
-    "image": "/images/athens.avif",
-    "temperature": "18°C",
-    "wind": "13 km/h",
-    "metrics": [
-      {
-        "label": "Typical daytime high",
-        "value": "18°C"
-      },
-      {
-        "label": "Typical night low",
-        "value": "12°C"
-      },
-      {
-        "label": "Relative humidity",
-        "value": "67%"
-      },
-      {
-        "label": "Average wind",
-        "value": "13 km/h"
-      },
-      {
-        "label": "Rainfall outlook",
-        "value": "1–3 mm"
-      },
-      {
-        "label": "Chance of rain",
-        "value": "25–45%"
-      }
-    ],
-    "forecastPeriod": "Friday 4 November – Thursday 10 November",
-    "forecast": [
-      {
-        "day": "Friday 4 Nov",
-        "temperature": "18°C",
-        "wind": "12 km/h"
-      },
-      {
-        "day": "Saturday 5 Nov",
-        "temperature": "19°C",
-        "wind": "14 km/h"
-      },
-      {
-        "day": "Sunday 6 Nov",
-        "temperature": "17°C",
-        "wind": "11 km/h"
-      },
-      {
-        "day": "Monday 7 Nov",
-        "temperature": "18°C",
-        "wind": "13 km/h"
-      },
-      {
-        "day": "Tuesday 8 Nov",
-        "temperature": "19°C",
-        "wind": "15 km/h"
-      },
-      {
-        "day": "Wednesday 9 Nov",
-        "temperature": "17°C",
-        "wind": "10 km/h"
-      },
-      {
-        "day": "Thursday 10 Nov",
-        "temperature": "18°C",
-        "wind": "12 km/h"
-      }
-    ]
-  },
-  {
-    "slug": "stockholm",
-    "name": "Stockholm",
-    "country": "Sweden",
-    "image": "/images/stockholm.avif",
-    "temperature": "5°C",
-    "wind": "17 km/h",
-    "metrics": [
-      {
-        "label": "Typical daytime high",
-        "value": "5°C"
-      },
-      {
-        "label": "Typical night low",
-        "value": "1°C"
-      },
-      {
-        "label": "Relative humidity",
-        "value": "82%"
-      },
-      {
-        "label": "Average wind",
-        "value": "17 km/h"
-      },
-      {
-        "label": "Rainfall outlook",
-        "value": "1–4 mm"
-      },
-      {
-        "label": "Chance of rain",
-        "value": "35–55%"
-      }
-    ],
-    "forecastPeriod": "Friday 4 November – Thursday 10 November",
-    "forecast": [
-      {
-        "day": "Friday 4 Nov",
-        "temperature": "5°C",
-        "wind": "16 km/h"
-      },
-      {
-        "day": "Saturday 5 Nov",
-        "temperature": "6°C",
-        "wind": "19 km/h"
-      },
-      {
-        "day": "Sunday 6 Nov",
-        "temperature": "4°C",
-        "wind": "14 km/h"
-      },
-      {
-        "day": "Monday 7 Nov",
-        "temperature": "5°C",
-        "wind": "17 km/h"
-      },
-      {
-        "day": "Tuesday 8 Nov",
-        "temperature": "6°C",
-        "wind": "20 km/h"
-      },
-      {
-        "day": "Wednesday 9 Nov",
-        "temperature": "4°C",
-        "wind": "13 km/h"
-      },
-      {
-        "day": "Thursday 10 Nov",
-        "temperature": "5°C",
-        "wind": "15 km/h"
-      }
-    ]
-  }
-]
+  cities
 };
