@@ -26,22 +26,24 @@ To run the project locally, follow these steps:
 2. Copy file from github repository, named 'weatherly': https://github.com/Dopeyhead/Weatherly 
 4. Open in code editory and install the required dependencies: with "npm install"
 5. Start 11ty's site generator and development server with "npm.cmd start"
-6. Open the local address provided in the terminal to view the website.
+6. Open the local address provided in the terminal to view the website
 
 
 ## Project Structure
 
-The project is organised into separate folders to keep the templates, styling, JavaScript and weather data organised.
+All relevant folders and files in the main project folder
 
-- `src/_data/` – Contains the weather information used throughout the website.
-- `src/_includes/` – Contains reusable Nunjucks components and layouts.
-- `src/css/` – Contains the custom website stylesheet.
-- `src/js/` – Contains the JavaScript functionality.
-- `src/images/` – Contains the city images used on the dashboard.
-- `src/index.njk` – Main weather dashboard.
-- `src/city-focus.njk` – Template used to generate individual city pages.
-- `src/settings.njk` – User settings page.
-- `.eleventy.js` – Eleventy configuration file.
+- *src/_data/* – Contains the weatherData.js which has an array of objects used as static weather data
+- *src/_includes/* – Contains layout and components folders which house templates
+- *src/_includes/layout/* - Contains base.njk the basic layout of all pages
+- *src/_includes/components/* - Contains weather cards used on dashboard, navbar and footer nunjucks files 
+- *src/css/* – Contains the custom website stylesheet style.css
+- *src/js/* – Contains the main.js which houses all Javascript for the project
+- *src/images/* – Contains the city images used on the dashboard
+- *src/index.njk* – Main weather dashboard template
+- *src/city-focus.njk* – Template used to generate individual city pages
+- *src/settings.njk* – User settings page
+- *.eleventy.js* – Config file for Eleventy
 
 
 ## Contribution Guidelnes
