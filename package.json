@@ -1,7 +1,7 @@
 {
-  "name": "web_dev_assignment_2_working",
+  "name": "Meteora",
   "version": "1.0.0",
-  "description": "",
+  "description": "Weather website",
   "main": "index.js",
 "scripts": {
   "start": "eleventy --serve",
