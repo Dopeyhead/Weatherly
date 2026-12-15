@@ -1,26 +1,18 @@
-/* Weatherly - shared light blue and soft golden-yellow theme */
-:root {
-  --blue: #dceff7;
-  --blue-deep: #b8dce9;
-  --blue-dark: #31596b;
-  --orange: #f7dfa0;
-  --orange-deep: #e8c66f;
-  --ink: #294653;
-  --paper: #fffdf7;
-  --white: #ffffff;
-}
+/* CSS Document for Meteora Weather Website */
 
+/* Section 1: General Formatting for the entire website */
 html {
   min-height: 100%;
-  background: linear-gradient(180deg, var(--blue) 0%, #edf7f8 55%, var(--orange) 100%);
-  overflow-x: clip;
+  /* Creating a pleasant gradient with a blue/orange colour scheme */
+  background: linear-gradient(180deg, #dceff7 0%, #edf7f8 55%, #f7dfa0 100%);
 }
 
 body {
   min-height: 100vh;
   background: transparent;
-  color: var(--ink);
-  font-family: Futura, "Futura PT", "Century Gothic", Arial, sans-serif;
+  /* Setting a default and slightly blue colour for site */
+  color: #294653;
+  font-family: "Century Gothic";
 }
 
 main {
@@ -29,86 +21,50 @@ main {
   margin: 0 auto;
 }
 
+/* Styling for all headings on website */
+.heading{
+  color: #31596b;
+  font-weight: bold;
+  padding: 1rem 0;
+}
+
+/* footer styling for website */
+.footer {
+  margin-top: 2.5rem;
+  padding: 2rem;
+  background: #b8dce9;
+  color: #31596b;
+  border-top: 3px solid #e8c66f;
+}
+
+/* Section 2: Navbar Styling */
 .navbar {
-  background: var(--blue-deep);
-  border-bottom: 3px solid var(--orange-deep);
+  background: #b8dce9;
+  border-bottom: 3px solid #e8c66f;
   padding: 0 5%;
 }
 
 .navbar .brand,
 .navbar-item {
-  color: var(--blue-dark);
-  font-weight: 700;
+  color: #31596b;
+  font-weight: bold;
 }
 
+/* Website title larger than other items */
 .navbar .brand { font-size: 1.45rem; }
 
-.navbar-item:hover,
-.navbar-item:focus {
-  color: var(--ink) !important;
-  background: rgba(255, 255, 255, 0.45) !important;
+/* Hover effect for elements in drop down "burger menu" */
+.navbar-item:hover {
+  background: #b8dce9;
 }
 
-.navbar-burger span { background-color: var(--blue-dark); }
-
-.page-header h1,
-.focus-heading {
-  color: var(--blue-dark) !important;
-  font-family: Futura, "Futura PT", "Century Gothic", Arial, sans-serif;
-  font-weight: 700;
-}
-
-h2,
-.section-heading { color: var(--blue-dark) !important; }
+/* Burger menu icon colour matching text */
+.navbar-burger span { background-color: #31596b; }
 
 
-a {
-  color: #a56b20;
-  font-weight: 700;
-  text-decoration: none;
-}
+/* Section 3: Dashboard/index Styling */
 
-a:hover { color: var(--blue-dark); }
-
-.city-link {
-  display: block;
-  height: 100%;
-  color: inherit;
-}
-
-.city-link:hover { color: inherit; }
-
-.dashboard-grid {
-  max-width: 1120px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.weather-card,
-.weather-box {
-  height: 100%;
-  border: 2px solid rgba(184, 220, 233, 0.9);
-  border-radius: 16px;
-  overflow: hidden;
-  background: var(--paper);
-  box-shadow: 0 5px 16px rgba(49, 89, 107, 0.10);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.city-link:hover .weather-card {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 22px rgba(49, 89, 107, 0.18);
-}
-
-.city-link:focus-visible,
-a:focus-visible,
-button:focus-visible {
-  outline: 3px solid var(--orange-deep);
-  outline-offset: 4px;
-  border-radius: 12px;
-}
-
-
+/* Dashboard image stylying */
 /* Keep all dashboard card images the same height */
 .weather-card .card-image .image {
     height: 350px;
@@ -123,86 +79,62 @@ button:focus-visible {
     object-position: bottom 20%;
 }
 
-.weather-card .card-content { padding: 1.5rem; }
+/* Styling for weather cards and boxes on city-focus- pages*/
+.weather-card,
+.weather-box {
+  background: #dceff7;
+  box-shadow: 0 5px 16px #31596b;
+}
 
-.metric-value {
-  color: var(--blue-dark);
-  font-size: 2.25rem;
-  font-weight: 700;
+/* Increase shadow for hovering over weather cards on dashboard/index */
+.weather-card:hover {
+  box-shadow: 0 10px 22px #31596b;
 }
 
 
-.weather-box p,
-.heading {
-  color: var(--ink);
+/* Section 4: City Focus Styling */
+/* Weather box styling using flex for text poisitoning */
+.weather-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
-.weather-box { padding: 1.25rem; }
-
+/* Weather box headings, using a descendant selector as there is another 'heading' class */
 .weather-box .heading {
   color: #8a6929;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  font-weight: bold;
 }
 
-.button.is-light {
-  background: var(--orange);
-  color: var(--blue-dark);
-  border: 1px solid var(--orange-deep);
-  font-weight: 700;
+/* Weather box values */
+.value {
+  color: #31596b;
+  font-size: 2.25rem;
+  font-weight: bold;
 }
 
-.button.is-light:hover {
-  background: var(--orange-deep);
-  color: var(--blue-dark);
-}
-
+/* Forecast table styling, border and headings */
 
 .forecast-table {
-  overflow: hidden;
-  border: 2px solid var(--blue-deep);
+  border: 2px solid #31596b;
   border-radius: 12px;
-  background: var(--paper);
 }
 
-.forecast-table table {
-  background: var(--paper);
-  color: var(--ink);
-}
 
 .forecast-table thead {
-  background: var(--orange);
-  color: var(--blue-dark);
-}
-
-.forecast-table th { color: var(--blue-dark); }
-
-.forecast-table tr:hover { background: #edf7f8 !important; }
-
-
-.footer {
-  margin-top: 2.5rem;
-  padding: 2rem;
-  background: var(--blue-deep);
-  color: var(--blue-dark);
-  border-top: 3px solid var(--orange-deep);
-}
-
-.footer strong { color: var(--blue-dark); }
-
-@media (max-width: 768px) {
-  main { width: 94%; }
-  .page-header h1 { font-size: 2.1rem !important; }
-  .navbar { padding: 0 2%; }
-  .forecast-table { overflow-x: auto; }
+  background: #e8c66f;
+  color: #31596b;
 }
 
 
-/* SETTINGS PAGE */
+
+
+
+/* Section 5: Settings Page Styling */
 
 /* Setting rows */
 .setting-row {
-  border-bottom: 1px solid var(--blue-deep);
+  border-bottom: 1px solid #31596b;
 }
 
 /* Toggle switches */
@@ -214,19 +146,15 @@ button:focus-visible {
   height: 25px;
 }
 
+/* Hide default HTML checkbox */
 .switch input {
   opacity: 0;
-  width: 0;
-  height: 0;
 }
 
 .switch-slider {
   position: absolute;
-  cursor: pointer;
   inset: 0;
   background: #cbd5d9;
-  border-radius: 25px;
-  transition: 0.25s;
 }
 
 .switch-slider:before {
@@ -234,15 +162,15 @@ button:focus-visible {
   position: absolute;
   width: 19px;
   height: 19px;
-  left: 3px;
+  left: 3px; /*Left and bottom used to position the slider centrally in switch */
   bottom: 3px;
   background: white;
-  border-radius: 50%;
-  transition: 0.25s;
 }
 
+/* When switched is checked background colour changes 
+and in style code seen just below slider moves to the right when clicked */
 .switch input:checked + .switch-slider {
-  background: var(--blue-dark);
+  background: #31596b;
 }
 
 .switch input:checked + .switch-slider:before {
@@ -252,7 +180,7 @@ button:focus-visible {
 
 /* Dashboard checkboxes */
 .dashboard-variable {
-  accent-color: var(--blue-dark);
+  accent-color: #31596b;
   cursor: pointer;
 }
 

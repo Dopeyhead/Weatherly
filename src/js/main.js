@@ -1,7 +1,7 @@
 
 document.addEventListener("DOMContentLoaded", function() {
 
-  // BURGER MENU ICON TOGGLE FOR NARROW SCREENS
+  // Burger menu toggle for narrow screens
 
   const burger = document.querySelector(".navbar-burger");
   const menu = document.getElementById("navbarMenu");

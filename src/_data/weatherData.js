@@ -1,4 +1,6 @@
 
+// Array of cities as objects
+// Their weather metrics are stored in a nested array each object representing a day of the week
 const cities = [
     {
         city: "Dublin",
@@ -623,6 +625,7 @@ const cities = [
     }
 ];
 
+// Export the cities array for use other files
 module.exports = {
   cities
 };

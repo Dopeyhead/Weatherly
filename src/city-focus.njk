@@ -11,13 +11,13 @@ eleventyComputed:
 
 <section class="section">
 
-  <header class="has-text-centered mb-6">
-    <h1 class="title is-1 focus-heading">
+  <header class="has-text-centered">
+    <h1 class="title is-1 heading">
       {{ city.city }} Weather Focus
     </h1>
   </header>
 
-  <h2 class="title is-3 section-heading">
+  <h2 class="title is-3 heading">
     {{ city.city }} Weather Overview
   </h2>
 
@@ -27,7 +27,7 @@ eleventyComputed:
     data-city-variable="cityfocus-maxtemperature">
       <div class="box weather-box has-text-centered">
         <p class="heading">Maximum Temperature</p>
-        <p class="metric-value">{{ city.metrics[0]["Max Temperature"] }}</p>
+        <p class="value">{{ city.metrics[0]["Max Temperature"] }}</p>
       </div>
     </div>
 
@@ -35,7 +35,7 @@ eleventyComputed:
     data-city-variable="cityfocus-minimumtemperature">
       <div class="box weather-box has-text-centered">
         <p class="heading">Minimum Temperature</p>
-        <p class="metric-value">{{ city.metrics[0]["Min Temperature"] }}</p>
+        <p class="value">{{ city.metrics[0]["Min Temperature"] }}</p>
       </div>
     </div>
 
@@ -43,7 +43,7 @@ eleventyComputed:
     data-city-variable="cityfocus-maxwind">
       <div class="box weather-box has-text-centered">
         <p class="heading">Maximum Wind</p>
-        <p class="metric-value">{{ city.metrics[0]["Max Wind"] }}</p>
+        <p class="value">{{ city.metrics[0]["Max Wind"] }}</p>
       </div>
     </div>
 
@@ -51,7 +51,7 @@ eleventyComputed:
     data-city-variable="cityfocus-humidity">
       <div class="box weather-box has-text-centered">
         <p class="heading">Humidity</p>
-        <p class="metric-value">{{ city.metrics[0]["Humidity"] }}</p>
+        <p class="value">{{ city.metrics[0]["Humidity"] }}</p>
       </div>
     </div>
 
@@ -59,7 +59,7 @@ eleventyComputed:
     data-city-variable="cityfocus-chanceofrain">
       <div class="box weather-box has-text-centered">
         <p class="heading">Chance of Rain</p>
-        <p class="metric-value">{{ city.metrics[0]["Chance of Rain"] }}</p>
+        <p class="value">{{ city.metrics[0]["Chance of Rain"] }}</p>
       </div>
     </div>
 
@@ -67,13 +67,13 @@ eleventyComputed:
     data-city-variable="cityfocus-precipitation">
       <div class="box weather-box has-text-centered">
         <p class="heading">Precipitation</p>
-        <p class="metric-value">{{ city.metrics[0]["Precipitation"] }}</p>
+        <p class="value">{{ city.metrics[0]["Precipitation"] }}</p>
       </div>
     </div>
 
   </div>
 
-  <h2 class="title is-3 section-heading mt-5">
+  <h2 class="title is-3 heading">
     7-Day Forecast
   </h2>
 
