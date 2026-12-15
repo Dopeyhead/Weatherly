@@ -19,6 +19,7 @@
     "url": "https://github.com/Dopeyhead/Weatherly/issues"
   },
   "homepage": "https://github.com/Dopeyhead/Weatherly#readme",
+  // Name of website changed to meteora but din't change it on repo, this could be done in future
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8"
   }
