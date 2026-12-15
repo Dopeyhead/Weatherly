@@ -10,16 +10,16 @@
   <link rel="stylesheet" href="/css/style.css">
 </head>
 
-
+<!-- Main layout used for the entire website 
+adding navbar and footer here -->
 
 <body>
 
-  
-<nav class="navbar" role="navigation" aria-label="main navigation">
+  <nav class="navbar" role="navigation" aria-label="main navigation">
   <div class="navbar-brand">
     <h2 class="navbar-item brand">Meteora</h2>
 
-    <!-- Calling burger menu -->
+    <!-- Creating nav abr with burger icon for a drop down menu -->
     <a class="navbar-burger" aria-expanded="false" data-target="navbarMenu">
       <span aria-hidden="true"></span>
       <span aria-hidden="true"></span>
@@ -27,17 +27,21 @@
     </a>
   </div>
 
+  <!-- Links to main pages of the website-->
   <div id="navbarMenu" class="navbar-menu">
     <div class="navbar-end">
       <a class="navbar-item" href="/index.html">Dashboard</a>
       <a class="navbar-item" href="/settings/index.html">Settings</a>
-      <a class="navbar-item" href="/">About</a>
+      <a class="navbar-item" href="/">About</a> <!-- Didn't have time to create the about page so it leads to index-->
     </div>
   </div>
 </nav>
 
+ <!-- Main content in a container that can explain to 100% of the viewport -->
   <main class="container is-fluid">
-    
+    <!-- pagination above uses weatherData.cities array to create a separate page for each city -->
+
+
 <section class="section">
 
   <header class="has-text-centered">
@@ -52,10 +56,14 @@
 
   <div class="columns is-multiline is-centered">
 
+    <!-- Each column is a weather variable that can be toggled on/off in settings page city-variable -->
     <div class="column is-3" 
     data-city-variable="cityfocus-maxtemperature">
       <div class="box weather-box has-text-centered">
         <p class="heading">Maximum Temperature</p>
+        <!-- Values pulled from the named city object within the cities array,
+         the first object in the metrics array representing the first day, (friday city.metrics[0])
+         and gets the value for the specific metric (["Max Temperature"])-->
         <p class="value">18°C</p>
       </div>
     </div>
@@ -107,10 +115,12 @@
   </h2>
 
   <div class="table-container forecast-table">
-    <table class="table is-fullwidth is-striped is-hoverable">
+    <table class="table is-fullwidth">
       <thead>
         <tr>
           <th>Day</th>
+          <!-- data-setting, like data-city-variable, is a custom attribute that is set in the settings page
+           detemines what weather variables are displayed -->
           <th data-setting="dashboard-temperature">
             Maximum temperature
           </th>
@@ -133,6 +143,8 @@
       </thead>
 
       <tbody>
+        <!-- For loop that creates a row for each day in the metrics array (7 days)
+         ticked boxes in settings determine what weather variables are displayed -->
         
           <tr>
             <td>Friday</td>
@@ -337,16 +349,17 @@
 
   </main>
 
-  
-<footer class="footer">
+  <footer class="footer">
   <div class="content has-text-centered">
     <p>
       <strong>Meteora</strong> - Personalise Weather
     </p>
-    <p>Details of app, data usage and creators.</p>
+    <p>Details of app, data usage and creators.</p> 
   </div>
 </footer>
-
+<!-- Didn't have a chance to add content to footer, would have added 'About' page
+ which would detail references, app purpose (course), github repo and data usage 
+ link to 'About' page would be seen here in footer as well as my name and name of course -->
 
   <script src="/js/main.js"></script>
 

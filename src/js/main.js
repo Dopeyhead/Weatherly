@@ -1,7 +1,7 @@
 
 document.addEventListener("DOMContentLoaded", function() {
 
-  // Burger menu toggle for narrow screens
+  // Section 1:Burger menu toggle for narrow screens
 
   const burger = document.querySelector(".navbar-burger");
   const menu = document.getElementById("navbarMenu");
@@ -19,9 +19,10 @@ document.addEventListener("DOMContentLoaded", function() {
   }
 
 
-  // CITY FOCUS WEATHER SETTINGS
+  // Section 2: Applies settings from Local Storage to html elements
+  // City focus settings: Hide elements based on saved settings in localStorage
 
-  const cityFocusValues = document.querySelectorAll("[data-city-variable");
+  const cityFocusValues = document.querySelectorAll("[data-city-variable]");
 
   cityFocusValues.forEach(function(value) {
     const setting = value.dataset.cityVariable;
@@ -33,7 +34,7 @@ document.addEventListener("DOMContentLoaded", function() {
   });
 
 
-  // DASHBOARD AND 7-DAY FORECAST SETTINGS
+  // Dashboard and forecast weather metric settings
 
   const weatherValues = document.querySelectorAll("[data-setting]");
 
@@ -42,6 +43,7 @@ document.addEventListener("DOMContentLoaded", function() {
     let savedSetting = localStorage.getItem(setting);
 
     // Default settings if the user has not saved any preferences yet
+    // Only nessecary for this setting as the other settings are already set to false by default in the html
 
     if (savedSetting === null) {
       if (
@@ -60,7 +62,7 @@ document.addEventListener("DOMContentLoaded", function() {
   });
 
 
-  // DASHBOARD CITY SETTINGS
+  // Cities weather cards in dashboard
 
   const dashboardCities = document.querySelectorAll("[data-dashboard-city]");
 
@@ -73,17 +75,16 @@ document.addEventListener("DOMContentLoaded", function() {
     }
   });
 
-
-  // FIND ALL THE SETTINGS CHECKBOXES
+  // Section 3: Settings page, Loading and updating checkboxes
+  // Pulling the checkboxes from settings page to save the settings in localStorage
 
   const cityVariableCheckboxes = document.querySelectorAll(".city-variable");
   const dashboardCheckboxes = document.querySelectorAll(".dashboard-variable");
   const cityToggleCheckboxes = document.querySelectorAll(".city-toggle");
 
-  const selectionCount = document.getElementById("selectionCount");
 
 
-  // LOAD SAVED CITY FOCUS SETTINGS
+  // Loads saved city focus settings and applies them to the checkboxes on the settings page
 
   cityVariableCheckboxes.forEach(function(checkbox) {
     const savedSetting = localStorage.getItem(checkbox.id);
@@ -94,7 +95,7 @@ document.addEventListener("DOMContentLoaded", function() {
   });
 
 
-  // LOAD SAVED DASHBOARD AND FORECAST SETTINGS
+  // Load weather metrics for dashboard and forecast
 
   dashboardCheckboxes.forEach(function(checkbox) {
     const savedSetting = localStorage.getItem(checkbox.id);
@@ -105,7 +106,7 @@ document.addEventListener("DOMContentLoaded", function() {
   });
 
 
-  // LOAD SAVED CITY SETTINGS
+  // Loads cities to be displayed on dashboard
 
   cityToggleCheckboxes.forEach(function(checkbox) {
     const cityName = checkbox.dataset.city;
@@ -117,35 +118,9 @@ document.addEventListener("DOMContentLoaded", function() {
   });
 
 
-  // UPDATE DASHBOARD SELECTION
 
-  function updateDashboardSelection() {
-
-    if (!selectionCount) {
-      return;
-    }
-
-    let selected = 0;
-
-    dashboardCheckboxes.forEach(function(checkbox) {
-      if (checkbox.checked) {
-        selected++;
-      }
-    });
-
-    dashboardCheckboxes.forEach(function(checkbox) {
-      if (!checkbox.checked && selected === 2) {
-        checkbox.disabled = true;
-      } else {
-        checkbox.disabled = false;
-      }
-    });
-
-    selectionCount.textContent = selected + " of 2 variables selected";
-  }
-
-
-  // SAVE CITY FOCUS SETTINGS
+  // Section 4: Saving the settings the user changes to localstorage
+  // Saving city focus settings
 
   cityVariableCheckboxes.forEach(function(checkbox) {
     checkbox.addEventListener("change", function() {
@@ -154,17 +129,16 @@ document.addEventListener("DOMContentLoaded", function() {
   });
 
 
-  // SAVE DASHBOARD AND FORECAST SETTINGS
+  // Saving weather metrics for dashboard and forecast
 
   dashboardCheckboxes.forEach(function(checkbox) {
     checkbox.addEventListener("change", function() {
-      updateDashboardSelection();
       localStorage.setItem(checkbox.id, checkbox.checked);
     });
   });
 
 
-  // SAVE CITY SETTINGS
+  // Saving cities to be displayed on dashboard
 
   cityToggleCheckboxes.forEach(function(checkbox) {
     checkbox.addEventListener("change", function() {
@@ -173,9 +147,5 @@ document.addEventListener("DOMContentLoaded", function() {
     });
   });
 
-
-  // UPDATE PAGE ON LOAD
-
-  updateDashboardSelection();
 
 });

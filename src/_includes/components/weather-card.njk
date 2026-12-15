@@ -1,6 +1,9 @@
+<!-- Hyper link wraps each weather card meaning clicking anywhere on the card will navigate to the city focus page -->
 <a href="/city-focus-{{ city.city | lower }}/" class="city-link">
   <div class="card weather-card">
 
+    <!-- Created styling for the card image rather than using bulma's styling -->
+    <!-- this is because bulma distorts images that come in different dimensions -->
     <div class="card-image">
       <figure class="image">
         <img src="{{ city.image }}" alt="{{ city.city }}">
@@ -11,7 +14,8 @@
       <h2 class="title is-4 heading">{{ city.city }}</h2>
 
       <div>
-
+        <!-- Only displays weather variables that are ticked in the settings
+        when "dashboard-(metric)" checkbox has the state 'checked' -->
         <p data-setting="dashboard-temperature">
           Maximum Temperature: {{ city.metrics[0]["Max Temperature"] }}
         </p>

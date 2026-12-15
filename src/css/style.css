@@ -93,7 +93,7 @@ main {
 
 
 /* Section 4: City Focus Styling */
-/* Weather box styling using flex for text poisitoning */
+/* Weather box styling using flex for text poisitoning, also used in settings */
 .weather-box {
   display: flex;
   flex-direction: column;
@@ -132,9 +132,12 @@ main {
 
 /* Section 5: Settings Page Styling */
 
-/* Setting rows */
+/* Setting rows*/
 .setting-row {
   border-bottom: 1px solid #31596b;
+  padding: 0.5rem 0;
+  display: flex;
+  justify-content: space-between; /* Aligning the text and switch/checkbox to opposite sides of the row */
 }
 
 /* Toggle switches */

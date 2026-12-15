@@ -8,10 +8,14 @@ title: Meteora - Personalise Weather
     <h1 class="title is-1 heading">Your Weather Dashboard</h1>
   </header>
 
+  <!-- Multiline grid using bulma for weather cards -->
   <div class="columns is-multiline is-centered dashboard-grid">
+    <!-- Loop through each city in the weatherData.cities array -->
     {% for city in weatherData.cities %}
-      <div class="column is-4-desktop is-6-tablet"
+      <div class="column is-4"
            data-dashboard-city="{{ city.city }}">
+           <!-- Include the weather card component for each city;
+            data-dashboard-city is list of cities that have been selected in settings -->
         {% include "components/weather-card.njk" %}
       </div>
     {% endfor %}

@@ -8,6 +8,8 @@ permalink: "city-focus-{{ city.city | lower }}/index.html"
 eleventyComputed:
   title: "Meteora - {{ city.city }} Weather"
 ---
+<!-- pagination above uses weatherData.cities array to create a separate page for each city -->
+
 
 <section class="section">
 
@@ -23,10 +25,14 @@ eleventyComputed:
 
   <div class="columns is-multiline is-centered">
 
+    <!-- Each column is a weather variable that can be toggled on/off in settings page city-variable -->
     <div class="column is-3" 
     data-city-variable="cityfocus-maxtemperature">
       <div class="box weather-box has-text-centered">
         <p class="heading">Maximum Temperature</p>
+        <!-- Values pulled from the named city object within the cities array,
+         the first object in the metrics array representing the first day, (friday city.metrics[0])
+         and gets the value for the specific metric (["Max Temperature"])-->
         <p class="value">{{ city.metrics[0]["Max Temperature"] }}</p>
       </div>
     </div>
@@ -78,10 +84,12 @@ eleventyComputed:
   </h2>
 
   <div class="table-container forecast-table">
-    <table class="table is-fullwidth is-striped is-hoverable">
+    <table class="table is-fullwidth">
       <thead>
         <tr>
           <th>Day</th>
+          <!-- data-setting, like data-city-variable, is a custom attribute that is set in the settings page
+           detemines what weather variables are displayed -->
           <th data-setting="dashboard-temperature">
             Maximum temperature
           </th>
@@ -104,6 +112,8 @@ eleventyComputed:
       </thead>
 
       <tbody>
+        <!-- For loop that creates a row for each day in the metrics array (7 days)
+         ticked boxes in settings determine what weather variables are displayed -->
         {% for day in city.metrics %}
           <tr>
             <td>{{ day["Day"] }}</td>

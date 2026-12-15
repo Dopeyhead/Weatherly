@@ -10,12 +10,14 @@
   <link rel="stylesheet" href="/css/style.css">
 </head>
 
-
+<!-- Main layout used for the entire website 
+adding navbar and footer here -->
 
 <body>
 
   {% include "components/navbar.njk" %}
 
+ <!-- Main content in a container that can explain to 100% of the viewport -->
   <main class="container is-fluid">
     {{ content | safe }}
   </main>

@@ -10,16 +10,16 @@
   <link rel="stylesheet" href="/css/style.css">
 </head>
 
-
+<!-- Main layout used for the entire website 
+adding navbar and footer here -->
 
 <body>
 
-  
-<nav class="navbar" role="navigation" aria-label="main navigation">
+  <nav class="navbar" role="navigation" aria-label="main navigation">
   <div class="navbar-brand">
     <h2 class="navbar-item brand">Meteora</h2>
 
-    <!-- Calling burger menu -->
+    <!-- Creating nav abr with burger icon for a drop down menu -->
     <a class="navbar-burger" aria-expanded="false" data-target="navbarMenu">
       <span aria-hidden="true"></span>
       <span aria-hidden="true"></span>
@@ -27,15 +27,17 @@
     </a>
   </div>
 
+  <!-- Links to main pages of the website-->
   <div id="navbarMenu" class="navbar-menu">
     <div class="navbar-end">
       <a class="navbar-item" href="/index.html">Dashboard</a>
       <a class="navbar-item" href="/settings/index.html">Settings</a>
-      <a class="navbar-item" href="/">About</a>
+      <a class="navbar-item" href="/">About</a> <!-- Didn't have time to create the about page so it leads to index-->
     </div>
   </div>
 </nav>
 
+ <!-- Main content in a container that can explain to 100% of the viewport -->
   <main class="container is-fluid">
     
 <section class="section">
@@ -44,17 +46,20 @@
     <h1 class="title is-1 heading">Settings</h1>
   </header>
 
-  <div class="columns">
+  <!-- Three columns for settings created below
+   align items stretch and the is-flex in columns below allow them to expand to height of the last column -->
+  <div class="columns is-align-items-stretch">
 
-    <!-- COLUMN 1: City focus weather settings -->
-    <div class="column">
+    <!-- Checkboxes for city focus weather variables
+     formatted in CSS as switches-->
+    <div class="column is-flex">
       <div class="box weather-box">
 
-        <h2 class="title is-4 section-heading">
+        <h2 class="title is-4 heading">
           Select weather variables to be shown in city focus
         </h2>
 
-        <div class="setting-row is-flex is-align-items-center is-justify-content-space-between py-3">
+        <div class="setting-row">
           <span>Maximum Temperature</span>
           <label class="switch">
             <input type="checkbox" class="city-variable" id="cityfocus-maxtemperature" checked>
@@ -62,7 +67,7 @@
           </label>
         </div>
 
-        <div class="setting-row is-flex is-align-items-center is-justify-content-space-between py-3">
+        <div class="setting-row">
           <span>Minimum Temperature</span>
           <label class="switch">
             <input type="checkbox" class="city-variable" id="cityfocus-minimumtemperature" checked>
@@ -70,7 +75,7 @@
           </label>
         </div>
 
-        <div class="setting-row is-flex is-align-items-center is-justify-content-space-between py-3">
+        <div class="setting-row">
           <span>Maximum Wind</span>
           <label class="switch">
             <input type="checkbox" class="city-variable" id="cityfocus-maxwind" checked>
@@ -78,7 +83,7 @@
           </label>
         </div>
 
-        <div class="setting-row is-flex is-align-items-center is-justify-content-space-between py-3">
+        <div class="setting-row">
           <span>Humidity</span>
           <label class="switch">
             <input type="checkbox" class="city-variable" id="cityfocus-humidity" checked>
@@ -86,7 +91,7 @@
           </label>
         </div>
 
-        <div class="setting-row is-flex is-align-items-center is-justify-content-space-between py-3">
+        <div class="setting-row">
           <span>Chance of Rain</span>
           <label class="switch">
             <input type="checkbox" class="city-variable" id="cityfocus-chanceofrain" checked>
@@ -94,7 +99,7 @@
           </label>
         </div>
 
-        <div class="setting-row is-flex is-align-items-center is-justify-content-space-between py-3">
+        <div class="setting-row">
           <span>Precipitation</span>
           <label class="switch">
             <input type="checkbox" class="city-variable" id="cityfocus-precipitation" checked>
@@ -106,162 +111,129 @@
     </div>
 
 
-    <!-- COLUMN 2: Dashboard and 7 day forecast settings -->
-    <div class="column">
+    <!-- Checkboxes for weather variables seen on dashboard/index and 7 day forecast -->
+    <div class="column is-flex">
       <div class="box weather-box">
 
-        <h2 class="title is-4 section-heading">
+        <h2 class="title is-4 heading">
           Select two variables to be seen on dashboard and 7 day forecast
         </h2>
 
-        <div class="setting-row is-flex is-align-items-center is-justify-content-space-between py-3">
+        <div class="setting-row">
           <label for="dashboard-temperature">Maximum Temperature</label>
           <input class="dashboard-variable" type="checkbox" id="dashboard-temperature" checked>
         </div>
 
-        <div class="setting-row is-flex is-align-items-center is-justify-content-space-between py-3">
+        <div class="setting-row">
           <label for="dashboard-minimum">Minimum Temperature</label>
           <input class="dashboard-variable" type="checkbox" id="dashboard-minimum" checked>
         </div>
 
-        <div class="setting-row is-flex is-align-items-center is-justify-content-space-between py-3">
+        <div class="setting-row">
           <label for="dashboard-wind">Maximum Wind</label>
           <input class="dashboard-variable" type="checkbox" id="dashboard-wind">
         </div>
 
-        <div class="setting-row is-flex is-align-items-center is-justify-content-space-between py-3">
+        <div class="setting-row">
           <label for="dashboard-humidity">Humidity</label>
           <input class="dashboard-variable" type="checkbox" id="dashboard-humidity">
         </div>
 
-        <div class="setting-row is-flex is-align-items-center is-justify-content-space-between py-3">
+        <div class="setting-row">
           <label for="dashboard-rain">Chance of Rain</label>
           <input class="dashboard-variable" type="checkbox" id="dashboard-rain">
         </div>
 
-        <div class="setting-row is-flex is-align-items-center is-justify-content-space-between py-3">
+        <div class="setting-row">
           <label for="dashboard-precipitation">Precipitation</label>
           <input class="dashboard-variable" type="checkbox" id="dashboard-precipitation">
         </div>
 
-        <p class="notification is-info is-light mt-4 has-text-centered has-text-weight-bold"
-           id="selectionCount"
-           aria-live="polite">
-          2 of 2 variables selected
-        </p>
 
       </div>
     </div>
 
 
-    <!-- COLUMN 3: Dashboard cities seen -->
-    <div class="column">
+    <!-- Checkboxes for cities on dashboard 
+     also formatted as switches-->
+    <div class="column is-flex">
       <div class="box weather-box">
 
-        <h2 class="title is-4 section-heading">
+        <h2 class="title is-4 heading">
           Cities shown on dashboard
         </h2>
 
-        
+        <div class="setting-row">
+          <span>Dublin</span>
+          <label class="switch">
+            <input type="checkbox" class="city-toggle" data-city="Dublin" checked>
+            <span class="switch-slider"></span>
+          </label>
+        </div>
 
-          <div class="setting-row is-flex is-align-items-center is-justify-content-space-between py-3">
-            <span>Dublin</span>
+        <div class="setting-row">
+          <span>London</span>
+          <label class="switch">
+            <input type="checkbox" class="city-toggle" data-city="London" checked>
+            <span class="switch-slider"></span>
+          </label>
+        </div>
 
-            <label class="switch">
-              <input type="checkbox" class="city-toggle" data-city="Dublin" checked>
-              <span class="switch-slider"></span>
-            </label>
-          </div>
+        <div class="setting-row">
+          <span>Paris</span>
+          <label class="switch">
+            <input type="checkbox" class="city-toggle" data-city="Paris" checked>
+            <span class="switch-slider"></span>
+          </label>
+        </div>
 
-        
+        <div class="setting-row">
+          <span>Rome</span>
+          <label class="switch">
+            <input type="checkbox" class="city-toggle" data-city="Rome" checked>
+            <span class="switch-slider"></span>
+          </label>
+        </div>
 
-          <div class="setting-row is-flex is-align-items-center is-justify-content-space-between py-3">
-            <span>London</span>
+        <div class="setting-row">
+          <span>Berlin</span>
+          <label class="switch">
+            <input type="checkbox" class="city-toggle" data-city="Berlin" checked>
+            <span class="switch-slider"></span>
+          </label>
+        </div>
 
-            <label class="switch">
-              <input type="checkbox" class="city-toggle" data-city="London" checked>
-              <span class="switch-slider"></span>
-            </label>
-          </div>
+        <div class="setting-row">
+          <span>Madrid</span>
+          <label class="switch">
+            <input type="checkbox" class="city-toggle" data-city="Madrid" checked>
+            <span class="switch-slider"></span>
+          </label>
+        </div>
 
-        
+        <div class="setting-row">
+          <span>Amsterdam</span>
+          <label class="switch">
+            <input type="checkbox" class="city-toggle" data-city="Amsterdam" checked>
+            <span class="switch-slider"></span>
+          </label>
+        </div>
 
-          <div class="setting-row is-flex is-align-items-center is-justify-content-space-between py-3">
-            <span>Paris</span>
+        <div class="setting-row">
+          <span>Athens</span>
+          <label class="switch">
+            <input type="checkbox" class="city-toggle" data-city="Athens" checked>
+            <span class="switch-slider"></span>
+          </label>
+        </div>
 
-            <label class="switch">
-              <input type="checkbox" class="city-toggle" data-city="Paris" checked>
-              <span class="switch-slider"></span>
-            </label>
-          </div>
-
-        
-
-          <div class="setting-row is-flex is-align-items-center is-justify-content-space-between py-3">
-            <span>Rome</span>
-
-            <label class="switch">
-              <input type="checkbox" class="city-toggle" data-city="Rome" checked>
-              <span class="switch-slider"></span>
-            </label>
-          </div>
-
-        
-
-          <div class="setting-row is-flex is-align-items-center is-justify-content-space-between py-3">
-            <span>Berlin</span>
-
-            <label class="switch">
-              <input type="checkbox" class="city-toggle" data-city="Berlin" checked>
-              <span class="switch-slider"></span>
-            </label>
-          </div>
-
-        
-
-          <div class="setting-row is-flex is-align-items-center is-justify-content-space-between py-3">
-            <span>Madrid</span>
-
-            <label class="switch">
-              <input type="checkbox" class="city-toggle" data-city="Madrid" checked>
-              <span class="switch-slider"></span>
-            </label>
-          </div>
-
-        
-
-          <div class="setting-row is-flex is-align-items-center is-justify-content-space-between py-3">
-            <span>Amsterdam</span>
-
-            <label class="switch">
-              <input type="checkbox" class="city-toggle" data-city="Amsterdam" checked>
-              <span class="switch-slider"></span>
-            </label>
-          </div>
-
-        
-
-          <div class="setting-row is-flex is-align-items-center is-justify-content-space-between py-3">
-            <span>Athens</span>
-
-            <label class="switch">
-              <input type="checkbox" class="city-toggle" data-city="Athens" checked>
-              <span class="switch-slider"></span>
-            </label>
-          </div>
-
-        
-
-          <div class="setting-row is-flex is-align-items-center is-justify-content-space-between py-3">
-            <span>Stockholm</span>
-
-            <label class="switch">
-              <input type="checkbox" class="city-toggle" data-city="Stockholm" checked>
-              <span class="switch-slider"></span>
-            </label>
-          </div>
-
-        
+        <div class="setting-row">
+          <span>Stockholm</span>
+          <label class="switch">
+            <input type="checkbox" class="city-toggle" data-city="Stockholm" checked>
+            <span class="switch-slider"></span>
+          </label>
+        </div>
 
       </div>
     </div>
@@ -274,16 +246,17 @@
 
   </main>
 
-  
-<footer class="footer">
+  <footer class="footer">
   <div class="content has-text-centered">
     <p>
       <strong>Meteora</strong> - Personalise Weather
     </p>
-    <p>Details of app, data usage and creators.</p>
+    <p>Details of app, data usage and creators.</p> 
   </div>
 </footer>
-
+<!-- Didn't have a chance to add content to footer, would have added 'About' page
+ which would detail references, app purpose (course), github repo and data usage 
+ link to 'About' page would be seen here in footer as well as my name and name of course -->
 
   <script src="/js/main.js"></script>
 

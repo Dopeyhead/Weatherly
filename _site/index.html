@@ -10,16 +10,16 @@
   <link rel="stylesheet" href="/css/style.css">
 </head>
 
-
+<!-- Main layout used for the entire website 
+adding navbar and footer here -->
 
 <body>
 
-  
-<nav class="navbar" role="navigation" aria-label="main navigation">
+  <nav class="navbar" role="navigation" aria-label="main navigation">
   <div class="navbar-brand">
     <h2 class="navbar-item brand">Meteora</h2>
 
-    <!-- Calling burger menu -->
+    <!-- Creating nav abr with burger icon for a drop down menu -->
     <a class="navbar-burger" aria-expanded="false" data-target="navbarMenu">
       <span aria-hidden="true"></span>
       <span aria-hidden="true"></span>
@@ -27,15 +27,17 @@
     </a>
   </div>
 
+  <!-- Links to main pages of the website-->
   <div id="navbarMenu" class="navbar-menu">
     <div class="navbar-end">
       <a class="navbar-item" href="/index.html">Dashboard</a>
       <a class="navbar-item" href="/settings/index.html">Settings</a>
-      <a class="navbar-item" href="/">About</a>
+      <a class="navbar-item" href="/">About</a> <!-- Didn't have time to create the about page so it leads to index-->
     </div>
   </div>
 </nav>
 
+ <!-- Main content in a container that can explain to 100% of the viewport -->
   <main class="container is-fluid">
     
 <section class="section">
@@ -43,13 +45,20 @@
     <h1 class="title is-1 heading">Your Weather Dashboard</h1>
   </header>
 
+  <!-- Multiline grid using bulma for weather cards -->
   <div class="columns is-multiline is-centered dashboard-grid">
+    <!-- Loop through each city in the weatherData.cities array -->
     
-      <div class="column is-4-desktop is-6-tablet"
+      <div class="column is-4"
            data-dashboard-city="Dublin">
-        <a href="/city-focus-dublin/" class="city-link">
+           <!-- Include the weather card component for each city;
+            data-dashboard-city is list of cities that have been selected in settings -->
+        <!-- Hyper link wraps each weather card meaning clicking anywhere on the card will navigate to the city focus page -->
+<a href="/city-focus-dublin/" class="city-link">
   <div class="card weather-card">
 
+    <!-- Created styling for the card image rather than using bulma's styling -->
+    <!-- this is because bulma distorts images that come in different dimensions -->
     <div class="card-image">
       <figure class="image">
         <img src="/images/dublin.avif" alt="Dublin">
@@ -60,7 +69,8 @@
       <h2 class="title is-4 heading">Dublin</h2>
 
       <div>
-
+        <!-- Only displays weather variables that are ticked in the settings
+        when "dashboard-(metric)" checkbox has the state 'checked' -->
         <p data-setting="dashboard-temperature">
           Maximum Temperature: 11°C
         </p>
@@ -92,11 +102,16 @@
 </a>
       </div>
     
-      <div class="column is-4-desktop is-6-tablet"
+      <div class="column is-4"
            data-dashboard-city="London">
-        <a href="/city-focus-london/" class="city-link">
+           <!-- Include the weather card component for each city;
+            data-dashboard-city is list of cities that have been selected in settings -->
+        <!-- Hyper link wraps each weather card meaning clicking anywhere on the card will navigate to the city focus page -->
+<a href="/city-focus-london/" class="city-link">
   <div class="card weather-card">
 
+    <!-- Created styling for the card image rather than using bulma's styling -->
+    <!-- this is because bulma distorts images that come in different dimensions -->
     <div class="card-image">
       <figure class="image">
         <img src="/images/london.avif" alt="London">
@@ -107,7 +122,8 @@
       <h2 class="title is-4 heading">London</h2>
 
       <div>
-
+        <!-- Only displays weather variables that are ticked in the settings
+        when "dashboard-(metric)" checkbox has the state 'checked' -->
         <p data-setting="dashboard-temperature">
           Maximum Temperature: 12°C
         </p>
@@ -139,11 +155,16 @@
 </a>
       </div>
     
-      <div class="column is-4-desktop is-6-tablet"
+      <div class="column is-4"
            data-dashboard-city="Paris">
-        <a href="/city-focus-paris/" class="city-link">
+           <!-- Include the weather card component for each city;
+            data-dashboard-city is list of cities that have been selected in settings -->
+        <!-- Hyper link wraps each weather card meaning clicking anywhere on the card will navigate to the city focus page -->
+<a href="/city-focus-paris/" class="city-link">
   <div class="card weather-card">
 
+    <!-- Created styling for the card image rather than using bulma's styling -->
+    <!-- this is because bulma distorts images that come in different dimensions -->
     <div class="card-image">
       <figure class="image">
         <img src="/images/paris.avif" alt="Paris">
@@ -154,7 +175,8 @@
       <h2 class="title is-4 heading">Paris</h2>
 
       <div>
-
+        <!-- Only displays weather variables that are ticked in the settings
+        when "dashboard-(metric)" checkbox has the state 'checked' -->
         <p data-setting="dashboard-temperature">
           Maximum Temperature: 12°C
         </p>
@@ -186,11 +208,16 @@
 </a>
       </div>
     
-      <div class="column is-4-desktop is-6-tablet"
+      <div class="column is-4"
            data-dashboard-city="Rome">
-        <a href="/city-focus-rome/" class="city-link">
+           <!-- Include the weather card component for each city;
+            data-dashboard-city is list of cities that have been selected in settings -->
+        <!-- Hyper link wraps each weather card meaning clicking anywhere on the card will navigate to the city focus page -->
+<a href="/city-focus-rome/" class="city-link">
   <div class="card weather-card">
 
+    <!-- Created styling for the card image rather than using bulma's styling -->
+    <!-- this is because bulma distorts images that come in different dimensions -->
     <div class="card-image">
       <figure class="image">
         <img src="/images/rome.avif" alt="Rome">
@@ -201,7 +228,8 @@
       <h2 class="title is-4 heading">Rome</h2>
 
       <div>
-
+        <!-- Only displays weather variables that are ticked in the settings
+        when "dashboard-(metric)" checkbox has the state 'checked' -->
         <p data-setting="dashboard-temperature">
           Maximum Temperature: 17°C
         </p>
@@ -233,11 +261,16 @@
 </a>
       </div>
     
-      <div class="column is-4-desktop is-6-tablet"
+      <div class="column is-4"
            data-dashboard-city="Berlin">
-        <a href="/city-focus-berlin/" class="city-link">
+           <!-- Include the weather card component for each city;
+            data-dashboard-city is list of cities that have been selected in settings -->
+        <!-- Hyper link wraps each weather card meaning clicking anywhere on the card will navigate to the city focus page -->
+<a href="/city-focus-berlin/" class="city-link">
   <div class="card weather-card">
 
+    <!-- Created styling for the card image rather than using bulma's styling -->
+    <!-- this is because bulma distorts images that come in different dimensions -->
     <div class="card-image">
       <figure class="image">
         <img src="/images/berlin.avif" alt="Berlin">
@@ -248,7 +281,8 @@
       <h2 class="title is-4 heading">Berlin</h2>
 
       <div>
-
+        <!-- Only displays weather variables that are ticked in the settings
+        when "dashboard-(metric)" checkbox has the state 'checked' -->
         <p data-setting="dashboard-temperature">
           Maximum Temperature: 9°C
         </p>
@@ -280,11 +314,16 @@
 </a>
       </div>
     
-      <div class="column is-4-desktop is-6-tablet"
+      <div class="column is-4"
            data-dashboard-city="Madrid">
-        <a href="/city-focus-madrid/" class="city-link">
+           <!-- Include the weather card component for each city;
+            data-dashboard-city is list of cities that have been selected in settings -->
+        <!-- Hyper link wraps each weather card meaning clicking anywhere on the card will navigate to the city focus page -->
+<a href="/city-focus-madrid/" class="city-link">
   <div class="card weather-card">
 
+    <!-- Created styling for the card image rather than using bulma's styling -->
+    <!-- this is because bulma distorts images that come in different dimensions -->
     <div class="card-image">
       <figure class="image">
         <img src="/images/madrid.avif" alt="Madrid">
@@ -295,7 +334,8 @@
       <h2 class="title is-4 heading">Madrid</h2>
 
       <div>
-
+        <!-- Only displays weather variables that are ticked in the settings
+        when "dashboard-(metric)" checkbox has the state 'checked' -->
         <p data-setting="dashboard-temperature">
           Maximum Temperature: 14°C
         </p>
@@ -327,11 +367,16 @@
 </a>
       </div>
     
-      <div class="column is-4-desktop is-6-tablet"
+      <div class="column is-4"
            data-dashboard-city="Amsterdam">
-        <a href="/city-focus-amsterdam/" class="city-link">
+           <!-- Include the weather card component for each city;
+            data-dashboard-city is list of cities that have been selected in settings -->
+        <!-- Hyper link wraps each weather card meaning clicking anywhere on the card will navigate to the city focus page -->
+<a href="/city-focus-amsterdam/" class="city-link">
   <div class="card weather-card">
 
+    <!-- Created styling for the card image rather than using bulma's styling -->
+    <!-- this is because bulma distorts images that come in different dimensions -->
     <div class="card-image">
       <figure class="image">
         <img src="/images/amsterdam.avif" alt="Amsterdam">
@@ -342,7 +387,8 @@
       <h2 class="title is-4 heading">Amsterdam</h2>
 
       <div>
-
+        <!-- Only displays weather variables that are ticked in the settings
+        when "dashboard-(metric)" checkbox has the state 'checked' -->
         <p data-setting="dashboard-temperature">
           Maximum Temperature: 10°C
         </p>
@@ -374,11 +420,16 @@
 </a>
       </div>
     
-      <div class="column is-4-desktop is-6-tablet"
+      <div class="column is-4"
            data-dashboard-city="Athens">
-        <a href="/city-focus-athens/" class="city-link">
+           <!-- Include the weather card component for each city;
+            data-dashboard-city is list of cities that have been selected in settings -->
+        <!-- Hyper link wraps each weather card meaning clicking anywhere on the card will navigate to the city focus page -->
+<a href="/city-focus-athens/" class="city-link">
   <div class="card weather-card">
 
+    <!-- Created styling for the card image rather than using bulma's styling -->
+    <!-- this is because bulma distorts images that come in different dimensions -->
     <div class="card-image">
       <figure class="image">
         <img src="/images/athens.avif" alt="Athens">
@@ -389,7 +440,8 @@
       <h2 class="title is-4 heading">Athens</h2>
 
       <div>
-
+        <!-- Only displays weather variables that are ticked in the settings
+        when "dashboard-(metric)" checkbox has the state 'checked' -->
         <p data-setting="dashboard-temperature">
           Maximum Temperature: 18°C
         </p>
@@ -421,11 +473,16 @@
 </a>
       </div>
     
-      <div class="column is-4-desktop is-6-tablet"
+      <div class="column is-4"
            data-dashboard-city="Stockholm">
-        <a href="/city-focus-stockholm/" class="city-link">
+           <!-- Include the weather card component for each city;
+            data-dashboard-city is list of cities that have been selected in settings -->
+        <!-- Hyper link wraps each weather card meaning clicking anywhere on the card will navigate to the city focus page -->
+<a href="/city-focus-stockholm/" class="city-link">
   <div class="card weather-card">
 
+    <!-- Created styling for the card image rather than using bulma's styling -->
+    <!-- this is because bulma distorts images that come in different dimensions -->
     <div class="card-image">
       <figure class="image">
         <img src="/images/stockholm.avif" alt="Stockholm">
@@ -436,7 +493,8 @@
       <h2 class="title is-4 heading">Stockholm</h2>
 
       <div>
-
+        <!-- Only displays weather variables that are ticked in the settings
+        when "dashboard-(metric)" checkbox has the state 'checked' -->
         <p data-setting="dashboard-temperature">
           Maximum Temperature: 5°C
         </p>
@@ -473,16 +531,17 @@
 
   </main>
 
-  
-<footer class="footer">
+  <footer class="footer">
   <div class="content has-text-centered">
     <p>
       <strong>Meteora</strong> - Personalise Weather
     </p>
-    <p>Details of app, data usage and creators.</p>
+    <p>Details of app, data usage and creators.</p> 
   </div>
 </footer>
-
+<!-- Didn't have a chance to add content to footer, would have added 'About' page
+ which would detail references, app purpose (course), github repo and data usage 
+ link to 'About' page would be seen here in footer as well as my name and name of course -->
 
   <script src="/js/main.js"></script>
 
