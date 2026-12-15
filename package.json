@@ -1,7 +1,7 @@
 {
-  "name": "web_dev_assignment_2_working",
+  "name": "Meteora",
   "version": "1.0.0",
-  "description": "",
+  "description": "Weather website",
   "main": "index.js",
 "scripts": {
   "start": "eleventy --serve",
@@ -19,7 +19,6 @@
     "url": "https://github.com/Dopeyhead/Weatherly/issues"
   },
   "homepage": "https://github.com/Dopeyhead/Weatherly#readme",
-  // Name of website changed to meteora but din't change it on repo, this could be done in future
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8"
   }
